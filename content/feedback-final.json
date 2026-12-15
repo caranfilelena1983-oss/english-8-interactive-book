@@ -1,0 +1,224 @@
+{
+  "formTitle": "Evaluation of the Interactive Digital Adaptation — English 8",
+  "formSubtitle": "Curriculum Alignment | Competence Development | Educational Effectiveness | Practical Applicability",
+  "formDescription": "Dear Colleagues,\n\nThis questionnaire aims to evaluate the methodological value, educational effectiveness and practical applicability of the interactive digital adaptation of the Grade 8 English language textbook.\n\nThe evaluation is based on the National Curriculum of the Republic of Moldova for Foreign Languages, Grades V–IX (2019), approved by Ministerial Order No. 906 of 17 July 2019, with particular reference to the specific competences and expected learning outcomes for Grade 8.\n\nPlease provide objective feedback based on your classroom experience, observations and available assessment results.",
+  "reportTag": "итоговая оценка / evaluarea finală",
+  "targetResponses": 10,
+  "buttonLabel": "Final Evaluation Questionnaire",
+  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeDvsQ4N9WEO5Py5IETX8jgisn1FhPi8GBHRlXXR89OSVdOKw/viewform",
+  "entries": {
+    "district": "entry.860275786",
+    "locality": "entry.1387700548",
+    "teacher": "entry.1746058547",
+    "ca1": "entry.233168864",
+    "ca2": "entry.219715427",
+    "ca3": "entry.1370494924",
+    "sc1_before": "entry.1645768682",
+    "sc1_after": "entry.795339745",
+    "sc2_before": "entry.1282977928",
+    "sc2_after": "entry.693232560",
+    "sc3_before": "entry.1243136164",
+    "sc3_after": "entry.395222256",
+    "sc4_before": "entry.1175282220",
+    "sc4_after": "entry.875161038",
+    "ee1": "entry.196123215",
+    "ee2": "entry.243641082",
+    "ee3": "entry.997058827",
+    "pa1": "entry.1506791819",
+    "pa2": "entry.580748282",
+    "pa3": "entry.1993445852",
+    "comment": "entry.1546499014"
+  },
+  "scale": {
+    "min": 1,
+    "max": 10,
+    "low": "Very low",
+    "high": "Very high",
+    "na": "N/A",
+    "naText": "Insufficient evidence to assess"
+  },
+  "prepost": {
+    "before": "Before implementation",
+    "after": "After implementation",
+    "progress": "Observed progress",
+    "chart": "Comparative Competence Development"
+  },
+  "fields": [
+    {
+      "id": "district",
+      "kind": "choice",
+      "required": true,
+      "title": "Which district are you from? (ATU Gagauzia)",
+      "options": [
+        "Comrat",
+        "Ceadîr-Lunga",
+        "Vulcănești"
+      ],
+      "short": "District"
+    },
+    {
+      "id": "locality",
+      "kind": "text",
+      "required": true,
+      "title": "Which locality (town or village) are you from?",
+      "short": "Locality"
+    },
+    {
+      "id": "teacher",
+      "kind": "text",
+      "required": false,
+      "title": "Teacher’s name (optional)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1",
+      "kind": "section",
+      "title": "SECTION 1. CURRICULUM ALIGNMENT"
+    },
+    {
+      "id": "ca1",
+      "kind": "scale",
+      "short": "Curriculum requirements",
+      "title": "To what extent did the resource correspond to the requirements of the Grade 8 National Curriculum in your teaching practice?"
+    },
+    {
+      "id": "ca2",
+      "kind": "scale",
+      "short": "Learning outcomes",
+      "title": "To what extent did the resource help your students achieve the expected learning outcomes for Grade 8?"
+    },
+    {
+      "id": "ca3",
+      "kind": "scale",
+      "short": "Age and level",
+      "title": "To what extent were the interactive activities appropriate for your students’ age and language proficiency level?"
+    },
+    {
+      "id": "s2",
+      "kind": "section",
+      "title": "SECTION 2. COMPETENCE DEVELOPMENT",
+      "help": "Please evaluate the level of each specific competence of your students before and after implementing the interactive digital resource (1 — Very low, 10 — Very high)."
+    },
+    {
+      "id": "sc1",
+      "kind": "prepost",
+      "short": "SC1",
+      "title": "SC1. Linguistic Competence",
+      "help": "Vocabulary, grammar and linguistic accuracy"
+    },
+    {
+      "id": "sc2",
+      "kind": "prepost",
+      "short": "SC2",
+      "title": "SC2. Sociolinguistic Competence",
+      "help": "Appropriate language use in social situations"
+    },
+    {
+      "id": "sc3",
+      "kind": "prepost",
+      "short": "SC3",
+      "title": "SC3. Pragmatic Competence",
+      "help": "Coherent communication in familiar contexts"
+    },
+    {
+      "id": "sc4",
+      "kind": "prepost",
+      "short": "SC4",
+      "title": "SC4. Pluricultural and Intercultural Competence",
+      "help": "Cultural awareness and intercultural communication"
+    },
+    {
+      "id": "s3",
+      "kind": "section",
+      "title": "SECTION 3. EDUCATIONAL EFFECTIVENESS"
+    },
+    {
+      "id": "ee1",
+      "kind": "scale",
+      "short": "Motivation and participation",
+      "title": "To what extent did the resource increase your students’ motivation and active participation in lessons?"
+    },
+    {
+      "id": "ee2",
+      "kind": "scale",
+      "short": "Immediate feedback",
+      "title": "To what extent did immediate feedback (answer checking and answer keys) support your students’ self-assessment and independent learning?"
+    },
+    {
+      "id": "ee3",
+      "kind": "scale",
+      "short": "Monitoring progress",
+      "title": "To what extent did the resource help you monitor your students’ individual learning progress?"
+    },
+    {
+      "id": "s4",
+      "kind": "section",
+      "title": "SECTION 4. PRACTICAL APPLICABILITY"
+    },
+    {
+      "id": "pa1",
+      "kind": "scale",
+      "short": "Ease of use in class",
+      "title": "How easy was the resource to use in class (on a computer, tablet or interactive whiteboard)?"
+    },
+    {
+      "id": "pa2",
+      "kind": "scale",
+      "short": "Independent use",
+      "title": "How easy was it for your students to use the resource on their own?"
+    },
+    {
+      "id": "pa3",
+      "kind": "scale",
+      "short": "Recommendation",
+      "title": "To what extent would you recommend the resource to other English teachers?"
+    },
+    {
+      "id": "comment",
+      "kind": "paragraph",
+      "required": false,
+      "title": "Comments and suggestions (optional)"
+    }
+  ],
+  "pages": [
+    [
+      "intro"
+    ],
+    [
+      "s1",
+      "ca1",
+      "ca2",
+      "ca3"
+    ],
+    [
+      "s2",
+      "sc1",
+      "sc2"
+    ],
+    [
+      "sc3",
+      "sc4"
+    ],
+    [
+      "chart"
+    ],
+    [
+      "s3",
+      "ee1",
+      "ee2",
+      "ee3"
+    ],
+    [
+      "s4",
+      "pa1",
+      "pa2",
+      "pa3"
+    ],
+    [
+      "who",
+      "comment",
+      "send"
+    ]
+  ]
+}

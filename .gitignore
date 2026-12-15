@@ -1,0 +1,11 @@
+*.pdf
+*.lnk
+__pycache__/
+
+library/public/books/
+library/public/admin-data/
+library/.dev.vars
+library/node_modules/
+
+# owner credentials (never commit)
+library/ДОСТУПЫ.txt

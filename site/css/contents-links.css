@@ -1,0 +1,40 @@
+/* Clickable printed contents (site/js/reader/contents-links.js).
+   div.eb-cl z 1 inside .eb-page, right after the page image: above the image, below the glossary
+   words and hotspot icons (z 2), notes (z 5) and the ink layer while drawing (z 4). */
+
+.eb-cl {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.eb-cl-link {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color .15s, box-shadow .15s;
+}
+.eb-cl-link:hover {
+  background: rgba(123, 79, 160, .10);
+  box-shadow: 0 0 0 1.5px rgba(123, 79, 160, .45);
+}
+.eb-cl-link:focus { outline: none; }
+.eb-cl-link:focus-visible {
+  background: rgba(123, 79, 160, .12);
+  box-shadow: 0 0 0 2px var(--accent, #7b4fa0);
+}
+
+/* Ink contract: while a drawing tool is on, the links never catch the pointer. */
+.eb-tool-draw .eb-cl-link { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-cl-link { transition: none; }
+}

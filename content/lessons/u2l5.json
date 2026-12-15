@@ -1,0 +1,200 @@
+{
+  "id": "u2l5", "unit": 2, "lesson": 5,
+  "title": "Food Tourism", "pages": [37, 38, 39],
+  "texts": {
+    "u2l5-reading": {
+      "title": "Eating Out in Britain",
+      "body": "Nowadays, going out to eat is a common activity. Most towns have a great variety of restaurants offering various cuisines at various pricing ranges. Chinese or Indian restaurants, which offer reasonably priced meals, are now widespread in most British towns. Italian restaurants are also popular and French restaurants are known for outstanding high-quality (and costly) cuisine. Furthermore, many pubs have grill areas or restaurants.\n\nThe waiter will approach and take your order once you have scanned the menu and decided what you want to eat. Normal procedure is for you to tell him of your preferences for the first two courses; he will then take your order for dessert and coffee. Keep in mind that in Britain, coffee is traditionally served white.\n\nRequest the waiter to bring you the bill after you have finished dining. The majority of restaurants also add a service charge (10–12%) as well as a tax. It is not required to tip the waiter if a fee has been included, but if he or she has been really helpful, some clients like to leave a little tip. Nearly all towns have restaurants or cafeterias.\n\nMost towns also have a variety of snack bars and cafes in which you can purchase sandwiches and other refreshments in addition to restaurants. More than that, most towns have hamburger cafes that specialise in inexpensive food, mainly, of course, hamburgers.\n\nA recent development is the growth of takeaway restaurants. Fish and chip shops have been a part of the British scene for many years and are still popular, though less so than in the past. You go in and give your order which is cooked while you wait and packed in special containers for you to take away with you. Takeaway food is cheaper than eating in restaurants, particularly because you do not have to pay the tax on it."
+    }
+  },
+  "hotspots": [
+    { "page": 37, "anchor": "2. Here", "icons": ["activity", "answers"], "activity": "u2l5-ex2" },
+    { "page": 38, "anchor": "EATING", "icons": ["audio"], "audio": "u2l5-reading", "label": "Listen to the text: Eating Out in Britain" },
+    { "page": 38, "anchor": "5. Work", "icons": ["activity", "answers"], "activity": "u2l5-ex5" },
+    { "page": 38, "anchor": "6. What", "icons": ["activity", "answers"], "activity": "u2l5-ex6" },
+    { "page": 38, "anchor": "7. Briefly", "icons": ["answers"], "activity": "u2l5-ex7" },
+    { "page": 39, "anchor": "9.", "icons": ["audio", "activity", "answers"], "activity": "u2l5-ex9", "audio": "u2l5-ex9", "label": "Listen: Starbucks" },
+    { "page": 39, "anchor": "10.", "icons": ["answers"], "activity": "u2l5-ex10" },
+    { "page": 39, "anchor": "11.", "icons": ["activity", "answers"], "activity": "u2l5-ex11" },
+    { "page": 39, "anchor": "receipt UK", "at": [0.042, 0.4697], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-receipt-uk", "label": "UK pronunciation: receipt" },
+    { "page": 39, "anchor": "receipt US", "at": [0.075, 0.4697], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-receipt-us", "label": "US pronunciation: receipt" },
+    { "page": 39, "anchor": "recipe UK", "at": [0.042, 0.5002], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-recipe-uk", "label": "UK pronunciation: recipe" },
+    { "page": 39, "anchor": "recipe US", "at": [0.075, 0.5002], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-recipe-us", "label": "US pronunciation: recipe" },
+    { "page": 39, "anchor": "PRONUNCIATION CHALLENGE (touch)", "at": [0.057, 0.4325], "pointer": "coarse", "icons": ["audio"], "label": "Pronunciation Challenge: listen",
+      "choices": [
+        { "label": "receipt", "options": [ { "label": "UK", "audio": "word-receipt-uk" }, { "label": "US", "audio": "word-receipt-us" } ] },
+        { "label": "recipe", "options": [ { "label": "UK", "audio": "word-recipe-uk" }, { "label": "US", "audio": "word-recipe-us" } ] }
+      ] }
+  ],
+  "activities": [
+    { "id": "u2l5-ex1", "interactive": false, "ex": 1, "page": 37, "type": "open",
+      "instruction": "Brainstorm in pairs. Food and culture have a vital link that is both emotional and practical. Do you agree that food and culture go together? Bring arguments.",
+      "items": [
+        { "prompt": "Do you agree that food and culture go together? Bring arguments.",
+          "sample": "Yes, I agree. Every country has its traditional dishes, and they tell us about its history, climate and customs – for example, mămăligă in Moldova or pasta in Italy. Families cook special food for holidays like Christmas and Easter, so food keeps traditions alive. And when we travel, trying local food is one of the best ways to understand another culture." }
+      ] },
+    { "id": "u2l5-ex2", "ex": 2, "page": 37, "type": "choice",
+      "instruction": "Here’s a list of the best dishes in the world suggested by experts and travellers. Match them with the corresponding pictures. Which one would you try? Why? Are there similar dishes in your cuisine?",
+      "items": [
+        { "text": "Picture 1: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 3 } ],
+          "explain": "Rolls of rice and raw fish with chopsticks – sushi (Japan)." },
+        { "text": "Picture 2: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 7 } ],
+          "explain": "Grilled meat and vegetables wrapped in flatbread – kebab (Turkey)." },
+        { "text": "Picture 3: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 1 } ],
+          "explain": "Thin pastry rolled around apple filling – apfelstrudel (Austria)." },
+        { "text": "Picture 4: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 5 } ],
+          "explain": "Crispy pieces of chicken – fried chicken (USA)." },
+        { "text": "Picture 5: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 2 } ],
+          "explain": "A round flat base with tomato, cheese and olives – pizza (Italy)." },
+        { "text": "Picture 6: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 6 } ],
+          "explain": "A meat patty in a bun with lettuce and tomato – hamburger (named after Hamburg, Germany)." },
+        { "text": "Picture 7: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 0 } ],
+          "explain": "Ring-shaped sweet fried cakes with icing – donuts (USA)." },
+        { "text": "Picture 8: {{0}}", "gaps": [ { "options": ["Donuts", "Apfelstrudel", "Pizza", "Sushi", "Lasagna", "Fried chicken", "Hamburger", "Kebab"], "answer": 4 } ],
+          "explain": "Layers of pasta, meat sauce and cheese – lasagna (Italy). Which one would you try (oral)? For example: I would try sushi, because I have never eaten raw fish. In Moldova we have plăcinte, which are a bit like apfelstrudel." }
+      ] },
+    { "id": "u2l5-ex3", "interactive": false, "ex": 3, "page": 37, "type": "open",
+      "instruction": "Work in pairs. Choose two similar dishes from anywhere around the world and create a Venn diagram. Present it to your colleagues.",
+      "items": [
+        { "prompt": "Venn diagram: two similar dishes.",
+          "sample": "Pizza (Italy) – only pizza: a flat round base, baked in a very hot oven, eaten with your hands. Both: dough, tomato sauce, cheese, baked in an oven, Italian. Lasagna (Italy) – only lasagna: layers of pasta sheets, meat sauce and béchamel, eaten with a fork." }
+      ] },
+    { "id": "u2l5-ex4", "interactive": false, "ex": 4, "page": 38, "type": "open",
+      "instruction": "People in different cultures and countries eat different kinds of food. What kind of dishes do the British people prefer? Read the text and find out more.",
+      "textRef": "u2l5-reading",
+      "items": [
+        { "prompt": "What kind of dishes do the British people prefer?",
+          "sample": "The British like eating out: Chinese and Indian food (reasonably priced), Italian food, and French cuisine for special occasions. They also eat sandwiches in snack bars and cafes, hamburgers, and takeaway food – especially traditional fish and chips. They drink their coffee white." }
+      ] },
+    { "id": "u2l5-ex5", "ex": 5, "page": 38, "type": "single",
+      "instruction": "Work in pairs. Comprehension check: true or false?",
+      "textRef": "u2l5-reading",
+      "items": [
+        { "q": "Going out to eat is a fairly unusual activity.", "options": ["True", "False"], "answer": 1,
+          "explain": "False. “Nowadays, going out to eat is a common activity.”" },
+        { "q": "Chinese restaurants are now widespread in most British towns.", "options": ["True", "False"], "answer": 0,
+          "explain": "True. “Chinese or Indian restaurants, which offer reasonably priced meals, are now widespread in most British towns.”" },
+        { "q": "American restaurants are known for outstanding high-quality cuisine.", "options": ["True", "False"], "answer": 1,
+          "explain": "False. “French restaurants are known for outstanding high-quality (and costly) cuisine.”" },
+        { "q": "You have to tell the waiter your preferences for the first two courses.", "options": ["True", "False"], "answer": 0,
+          "explain": "True. “Normal procedure is for you to tell him of your preferences for the first two courses.”" },
+        { "q": "None of the restaurants add a service charge (10-12%).", "options": ["True", "False"], "answer": 1,
+          "explain": "False. “The majority of restaurants also add a service charge (10–12%) as well as a tax.”" },
+        { "q": "Fish and chip shops are still popular, though less so than in the past.", "options": ["True", "False"], "answer": 0,
+          "explain": "True. “Fish and chip shops … are still popular, though less so than in the past.”" }
+      ] },
+    { "id": "u2l5-ex6", "ex": 6, "page": 38, "type": "choice",
+      "instruction": "What do the highlighted words mean? Use them in your own sentences.",
+      "items": [
+        { "text": "John grabbed a bottle of inexpensive juice and three donuts. – inexpensive = {{0}}", "gaps": [ { "options": ["cheap", "costly"], "answer": 0 } ],
+          "explain": "in- = not: inexpensive = not expensive = cheap (costly is the opposite). Compare “hamburger cafes that specialise in inexpensive food”." },
+        { "text": "His request gave the waiter an idea of a suitable dish. – request = {{0}}", "gaps": [ { "options": ["refusal", "demand"], "answer": 1 } ],
+          "explain": "A request is asking for something – close to demand; a refusal is saying no." },
+        { "text": "There is fried ice cream and cheesecake for dessert. – dessert = {{0}}", "gaps": [ { "options": ["sweet", "sour"], "answer": 0 } ],
+          "explain": "Dessert is the sweet course at the end of a meal (ice cream, cheesecake); in British English a dessert is also called “a sweet”." },
+        { "text": "Nowadays, people prefer eating out to cooking at home. – nowadays = {{0}}", "gaps": [ { "options": ["currently", "lately"], "answer": 0 } ],
+          "explain": "Nowadays = at the present time = currently. Lately means “recently, in the last few days or weeks”." },
+        { "text": "It was an explosive wellness growth during the pandemic, due to eating at home. – growth = {{0}}", "gaps": [ { "options": ["decrease", "increase"], "answer": 1 } ],
+          "explain": "Growth = an increase in size or amount (“the growth of takeaway restaurants”); decrease is the opposite." }
+      ],
+      "explain": "Own sentences (free part, not checked), for example: We stayed in an inexpensive hotel. / The teacher agreed to my request. / What’s for dessert? / Nowadays, many people work from home. / There has been a growth in online shopping." },
+    { "id": "u2l5-ex7", "interactive": false, "ex": 7, "page": 38, "type": "open", "numbering": "letters",
+      "instruction": "Briefly answer the questions below.",
+      "textRef": "u2l5-reading",
+      "items": [
+        { "prompt": "What restaurants are now widespread in most British towns?", "sample": "Chinese or Indian restaurants." },
+        { "prompt": "What areas do many pubs have?", "sample": "Grill areas (or restaurants)." },
+        { "prompt": "What can you take, after ordering the first two courses?", "sample": "Dessert and coffee – “he will then take your order for dessert and coffee”." },
+        { "prompt": "How much is the service charge?", "sample": "10–12%." },
+        { "prompt": "What do some clients like to leave to the waiters?", "sample": "A little tip." },
+        { "prompt": "When is the food in takeaway restaurants cooked?", "sample": "While you wait (after you give your order)." }
+      ] },
+    { "id": "u2l5-ex8", "interactive": false, "ex": 8, "page": 39, "type": "open",
+      "instruction": "Brainstorm in small groups. What famous American food brands do you know? Advertising for food products is a huge business in the US. Do you agree or disagree? Explain your answer.",
+      "items": [
+        { "prompt": "Famous American food brands; advertising.",
+          "sample": "McDonald’s, KFC, Burger King, Coca-Cola, Pepsi, Starbucks, Pizza Hut, Subway, Kellogg’s, Oreo. I agree that advertising for food is a huge business in the US: big brands spend billions of dollars on TV adverts, social media and sports sponsorship, and their logos are known all over the world." }
+      ] },
+    { "id": "u2l5-ex9", "ex": 9, "page": 39, "type": "choice",
+      "instruction": "Listen to the text and choose the words you hear. Listen again and check. What similar famous brands are there in your country?",
+      "audio": "u2l5-ex9",
+      "review": "Self-written audio: the TRANSCRIPTS section has no entry for Unit 2 Lesson 5, so the recording is the printed text read with one option of each pair, chosen by the real facts: coffee, drink (87,000 drink combinations), Seattle’s Pike Place Market, 80 countries. Instagram / TikTok: both have inspired Starbucks drinks; the script uses TikTok (the more recent). Owner: approve the script.",
+      "items": [
+        { "text": "Possibly the most recognisable {{0}} brand in the world, Starbucks has over 30,000 stores across the globe. Did you know that there are over 87,000 possible {{1}} combinations?",
+          "gaps": [ { "options": ["coffee", "tea"], "answer": 0 }, { "options": ["sandwich", "drink"], "answer": 1 } ],
+          "explain": "You hear: “the most recognisable coffee brand” and “87,000 possible drink combinations” (Starbucks is a coffee-house chain; the combinations are of drinks)." },
+        { "text": "The first Starbucks opened in 1971 in {{0}} Pike Place Market. Starbucks recently released a drink inspired by {{1}}.",
+          "gaps": [ { "options": ["Seattle’s", "Washington’s"], "answer": 0 }, { "options": ["Instagram", "TikTok"], "answer": 1 } ],
+          "explain": "You hear: “in Seattle’s Pike Place Market” (Pike Place Market is in Seattle) and “a drink inspired by TikTok”.",
+          "review": "Self-written audio: the script says TikTok; Instagram also inspired Starbucks drinks (the 2017 Unicorn Frappuccino). Owner: confirm." },
+        { "text": "Starbucks was actually inspired by the classic novel, Moby Dick. Baristas with black aprons are called “coffee masters”, and they know everything there is to know about coffee. Starbucks has over 32,000 stores in {{0}} countries.",
+          "gaps": [ { "options": ["18", "80"], "answer": 1 } ],
+          "explain": "You hear: “over 32,000 stores in 80 countries” – with more than 30,000 stores, 18 countries would be far too few. What similar brands are there in your country (oral)? For example: in Moldova there are local coffee-shop chains and the bakery and fast-food brands people know well." }
+      ] },
+    { "id": "u2l5-ex10", "interactive": false, "ex": 10, "page": 39, "type": "open",
+      "instruction": "Complete the chart using the given words. Add your own examples.",
+      "items": [
+        { "prompt": "English breakfast", "sample": "fried or scrambled eggs, bacon, sausages, baked beans, tomatoes, mushrooms, roast or fried bread, toasts, coffee (tea). Own example: black pudding." },
+        { "prompt": "Moldovan breakfast", "sample": "bread and butter, cheese (brânză), fried or scrambled eggs, pancakes, milk, coffee (tea). Own examples: mămăligă with cheese and sour cream, plăcinte, porridge." },
+        { "prompt": "American breakfast", "sample": "pancakes, waffles, cereals, bacon, fried or scrambled eggs, toasts, sausages, coffee, milk. Own examples: maple syrup, muffins, hash browns." }
+      ] },
+    { "id": "u2l5-ex11", "ex": 11, "page": 39, "type": "order",
+      "instruction": "Study the recipe. Arrange the instructions in a logical order. Write a similar recipe used in your home country. Present it to your classmates.",
+      "items": [
+        { "pieces": [
+            "Add the flour, baking powder, and salt; stir the dry ingredients first before mixing them through the wet ingredients until a dough forms.",
+            "Line 2 cookie sheets with baking paper.",
+            "In a medium-sized bowl, mix together the cocoa powder, white sugar, butter and vegetable oil. Beat in egg and vanilla until fully incorporated.",
+            "Bake in a hot preheated oven for 10-12 minutes. The cookies will come out soft from the oven but will harden up as they cool.",
+            "Preheat the oven to 175°C (350°F)."
+          ],
+          "answer": [4, 1, 2, 0, 3],
+          "accept": [[1, 4, 2, 0, 3]],
+          "join": "\n",
+          "explain": "Preheat the oven first (it must be hot when you bake: “Bake in a hot preheated oven”), line the cookie sheets, mix the wet ingredients (cocoa, sugar, butter, oil, then egg and vanilla), add the dry ingredients until “a dough forms” (“mixing them through the wet ingredients” – so the wet mixture comes first), and bake last. Preheating and lining the sheets can be swapped, so both orders are accepted. Your own recipe (free part, not checked), for example: Plăcinte with cheese – 1 Make a dough from flour, water, oil and salt. 2 Mix cottage cheese with an egg. 3 Roll the dough thin, put the filling inside and fold it. 4 Bake at 200°C for 20 minutes." }
+      ] }
+  ],
+  "glossary": [
+    { "page": 37, "text": "widespread", "nth": 0, "ipa": "/ˈwaɪdspred/", "ru": "широко распространённый", "en": "existing or happening in many places or among many people", "audio": "word-widespread-uk" },
+    { "page": 37, "text": "furthermore", "nth": 0, "ipa": "/ˌfɜːðəˈmɔː(r)/", "ru": "кроме того, более того", "en": "in addition; used to add another point", "audio": "word-furthermore-uk" },
+    { "page": 37, "text": "outstanding", "nth": 0, "ipa": "/aʊtˈstændɪŋ/", "ru": "выдающийся, превосходный", "en": "very much better than usual; excellent", "audio": "word-outstanding-uk" },
+    { "page": 37, "text": "purchase", "nth": 0, "ipa": "/ˈpɜːtʃəs/", "ru": "покупать, приобретать", "en": "to buy something", "audio": "word-purchase-uk" },
+    { "page": 37, "text": "fee", "nth": 0, "ipa": "/fiː/", "ru": "плата, сбор", "en": "money paid for a particular piece of work or service", "audio": "word-fee-uk" },
+    { "page": 37, "text": "though", "nth": 0, "ipa": "/ðəʊ/", "ru": "хотя; однако", "en": "despite the fact that; but", "audio": "word-though-uk" },
+    { "page": 37, "text": "Donuts", "nth": 0, "ipa": "/ˈdəʊnʌts/", "ru": "пончики", "en": "small round sweet fried cakes, often with a hole in the middle", "audio": "word-donuts-uk" },
+    { "page": 37, "text": "Apfelstrudel", "nth": 0, "ipa": "/ˈæpfəlˌstruːdl/", "ru": "яблочный штрудель", "en": "an Austrian cake of thin pastry rolled around apple filling", "audio": "word-apfelstrudel-uk" },
+    { "page": 37, "text": "Pizza", "nth": 0, "ipa": "/ˈpiːtsə/", "ru": "пицца", "en": "an Italian dish: a flat round base with tomato, cheese and other toppings", "audio": "word-pizza-uk" },
+    { "page": 37, "text": "Sushi", "nth": 0, "ipa": "/ˈsuːʃi/", "ru": "суши", "en": "a Japanese dish of cold rice with raw fish or vegetables", "audio": "word-sushi-uk" },
+    { "page": 37, "text": "Lasagna", "nth": 0, "ipa": "/ləˈzænjə/", "ru": "лазанья", "en": "an Italian dish of layers of pasta, meat sauce and cheese", "audio": "word-lasagna-uk" },
+    { "page": 37, "text": "Fried chicken", "nth": 0, "ipa": "/ˌfraɪd ˈtʃɪkɪn/", "ru": "жареная курица", "en": "pieces of chicken cooked in hot oil until crispy", "audio": "word-fried-chicken-uk" },
+    { "page": 37, "text": "Hamburger", "nth": 0, "ipa": "/ˈhæmbɜːɡə(r)/", "ru": "гамбургер", "en": "a flat round piece of minced meat in a bread roll", "audio": "word-hamburger-uk" },
+    { "page": 37, "text": "Kebab", "nth": 0, "ipa": "/kɪˈbæb/", "ru": "кебаб, шаурма", "en": "grilled pieces of meat, often served in flat bread", "audio": "word-kebab-uk" },
+    { "page": 38, "text": "cheap", "nth": 0, "ipa": "/tʃiːp/", "ru": "дешёвый", "en": "costing little money", "audio": "word-cheap-uk" },
+    { "page": 38, "text": "costly", "nth": 0, "ipa": "/ˈkɒstli/", "ru": "дорогой, дорогостоящий", "en": "costing a lot of money", "audio": "word-costly-uk" },
+    { "page": 38, "text": "refusal", "nth": 0, "ipa": "/rɪˈfjuːzl/", "ru": "отказ", "en": "saying that you will not do or accept something", "audio": "word-refusal-uk" },
+    { "page": 38, "text": "demand", "nth": 0, "ipa": "/dɪˈmɑːnd/", "ru": "требование, запрос", "en": "a firm request for something", "audio": "word-demand-uk" },
+    { "page": 38, "text": "sweet", "nth": 0, "ipa": "/swiːt/", "ru": "сладкий; сладкое (десерт)", "en": "tasting of sugar; in British English also a dessert", "audio": "word-sweet-uk" },
+    { "page": 38, "text": "sour", "nth": 0, "ipa": "/ˈsaʊə(r)/", "ru": "кислый", "en": "having a sharp taste, like a lemon", "audio": "word-sour-uk" },
+    { "page": 38, "text": "currently", "nth": 0, "ipa": "/ˈkʌrəntli/", "ru": "в настоящее время, сейчас", "en": "at the present time", "audio": "word-currently-uk" },
+    { "page": 38, "text": "lately", "nth": 0, "ipa": "/ˈleɪtli/", "ru": "в последнее время, недавно", "en": "recently; in the last few days or weeks", "audio": "word-lately-uk" },
+    { "page": 38, "text": "decrease", "nth": 0, "ipa": "/ˈdiːkriːs/", "ru": "уменьшение, снижение", "en": "a fall in size, number or amount", "audio": "word-decrease-uk" },
+    { "page": 38, "text": "increase", "nth": 0, "ipa": "/ˈɪŋkriːs/", "ru": "рост, увеличение", "en": "a rise in size, number or amount", "audio": "word-increase-uk" },
+    { "page": 39, "text": "fried or scrambled eggs", "nth": 0, "ipa": "/ˌfraɪd ɔː ˌskræmbld ˈeɡz/", "ru": "яичница-глазунья или яичница-болтунья", "en": "eggs cooked in a pan, whole or mixed together", "audio": "word-fried-or-scrambled-eggs-uk" },
+    { "page": 39, "text": "bacon", "nth": 0, "ipa": "/ˈbeɪkən/", "ru": "бекон", "en": "thin pieces of salted or smoked pork", "audio": "word-bacon-uk" },
+    { "page": 39, "text": "toasts", "nth": 0, "ipa": "/təʊsts/", "ru": "тосты", "en": "slices of bread made brown and crisp by heat", "audio": "word-toasts-uk" },
+    { "page": 39, "text": "cereals", "nth": 0, "ipa": "/ˈsɪəriəlz/", "ru": "сухие завтраки, хлопья", "en": "breakfast food made from grain, eaten with milk", "audio": "word-cereals-uk" },
+    { "page": 39, "text": "bread and butter", "nth": 0, "ipa": "/ˌbred ən ˈbʌtə(r)/", "ru": "хлеб с маслом", "en": "slices of bread with butter on them", "audio": "word-bread-and-butter-uk" },
+    { "page": 39, "text": "cheese", "nth": 0, "ipa": "/tʃiːz/", "ru": "сыр", "en": "a solid food made from milk", "audio": "word-cheese-uk" },
+    { "page": 39, "text": "sausages", "nth": 0, "ipa": "/ˈsɒsɪdʒɪz/", "ru": "сосиски, колбаски", "en": "minced meat in a long thin skin, cooked before eating", "audio": "word-sausages-uk" },
+    { "page": 39, "text": "roast or fried bread", "nth": 0, "ipa": "/ˌrəʊst ɔː ˌfraɪd ˈbred/", "ru": "поджаренный или жареный хлеб", "en": "bread cooked in an oven or in hot fat", "audio": "word-roast-or-fried-bread-uk" },
+    { "page": 39, "text": "baked beans", "nth": 0, "ipa": "/ˌbeɪkt ˈbiːnz/", "ru": "фасоль в томатном соусе", "en": "white beans cooked in tomato sauce, usually sold in tins", "audio": "word-baked-beans-uk" },
+    { "page": 39, "text": "pancakes", "nth": 0, "ipa": "/ˈpænkeɪks/", "ru": "блины, оладьи", "en": "thin flat round cakes cooked in a pan", "audio": "word-pancakes-uk" },
+    { "page": 39, "text": "tomatoes", "nth": 0, "ipa": "/təˈmɑːtəʊz/", "ru": "помидоры", "en": "soft red fruits eaten as vegetables", "audio": "word-tomatoes-uk" },
+    { "page": 39, "text": "mushrooms", "nth": 0, "ipa": "/ˈmʌʃrʊmz/", "ru": "грибы", "en": "plants with a round top and a stem, some of which you can eat", "audio": "word-mushrooms-uk" },
+    { "page": 39, "text": "waffles", "nth": 0, "ipa": "/ˈwɒflz/", "ru": "вафли", "en": "flat cakes with a pattern of squares, often eaten with syrup", "audio": "word-waffles-uk" },
+    { "page": 39, "text": "coffee", "nth": 0, "ipa": "/ˈkɒfi/", "ru": "кофе", "en": "a hot drink made from roasted coffee beans", "audio": "word-coffee-uk" },
+    { "page": 39, "text": "milk", "nth": 0, "ipa": "/mɪlk/", "ru": "молоко", "en": "the white drink produced by cows", "audio": "word-milk-uk" },
+    { "page": 39, "text": "receipt", "nth": 0, "ipa": "/rɪˈsiːt/", "ru": "чек, квитанция", "en": "a piece of paper that shows you have paid for something", "audio": "word-receipt-uk" },
+    { "page": 39, "text": "recipe", "nth": 0, "ipa": "/ˈresɪpi/", "ru": "рецепт (блюда)", "en": "instructions that tell you how to cook a dish", "audio": "word-recipe-uk" }
+  ]
+}

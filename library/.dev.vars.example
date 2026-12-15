@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `npx wrangler pages dev` (never commit .dev.vars).
+# In Cloudflare these are set as encrypted secrets / variables of the Pages project.
+ACCESS_CODE="change-me"
+SESSION_SECRET="64-random-hex-chars-e.g.-node -e console.log(require('crypto').randomBytes(32).toString('hex'))"
+ADMIN_EMAIL="admin@example.test"
+ADMIN_PASSWORD="a-password-only-the-administrator-knows"

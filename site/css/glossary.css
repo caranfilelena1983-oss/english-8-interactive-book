@@ -1,0 +1,145 @@
+/* Glossary words and popover (site/js/reader/glossary.js).
+   Stacking: div.eb-gl z 2 inside .eb-page, inserted before the hotspot icons (also z 2), so
+   the icons stay on top; notes z 5 and the ink layer while drawing (z 4) cover it too.
+   The popover is position: fixed, z 35 (above bars 10 and drawer 30–31, below the player
+   panel 50 and activities 100+). Per-word colours come in as --gl-c / --gl-tint. */
+
+.eb-gl {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.eb-gl-word {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px dotted var(--gl-c, var(--accent));
+  border-radius: 2px 2px 0 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color .15s;
+}
+/* A slightly taller hit area without moving the underline. */
+.eb-gl-word::before {
+  content: "";
+  position: absolute;
+  inset: -2px -1px;
+}
+.eb-gl-word:hover,
+.eb-gl-word.is-hover,
+.eb-gl-word.is-active {
+  background: var(--gl-tint, rgba(123, 79, 160, .16));
+  border-bottom-style: solid;
+}
+.eb-gl-word:focus { outline: none; }
+.eb-gl-word:focus-visible {
+  background: var(--gl-tint, rgba(123, 79, 160, .16));
+  box-shadow: 0 0 0 2px var(--gl-c, var(--accent));
+}
+
+/* Ink contract: while a drawing tool is on, the words never catch the pointer. */
+.eb-tool-draw .eb-gl-word { pointer-events: none; }
+
+/* ---------- popover ---------- */
+
+.eb-gl-pop {
+  position: fixed;
+  z-index: 35;
+  width: 280px;
+  max-width: 90vw;
+  padding: 10px 14px 12px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gl-c, var(--accent));
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(20, 22, 40, .24);
+  font: 15px/1.4 var(--font);
+  text-align: left;
+  animation: eb-gl-in .14s ease-out;
+}
+.eb-gl-pop[hidden] { display: none; }
+.eb-gl-pop:focus { outline: none; }
+.eb-gl-pop[data-side="above"] { animation-name: eb-gl-in-up; }
+@keyframes eb-gl-in { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes eb-gl-in-up { from { opacity: 0; transform: translateY(4px); } }
+
+.eb-gl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.eb-gl-word-t {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--gl-c, var(--accent));
+  overflow-wrap: anywhere;
+}
+.eb-gl-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -4px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font: 16px/1 var(--font);
+  cursor: pointer;
+}
+.eb-gl-close:hover { background: var(--btn-hover); color: var(--ink); }
+
+.eb-gl-sound {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.eb-gl-ipa {
+  color: var(--muted);
+  font: 14px/1.3 ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Lucida Sans Unicode", monospace;
+}
+.eb-gl-play {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.eb-gl-play:hover { background: var(--gl-tint, var(--accent-soft)); border-color: var(--gl-c, var(--accent)); }
+.eb-gl-play[hidden], .eb-gl-ipa[hidden], .eb-gl-ru[hidden], .eb-gl-en[hidden] { display: none; }
+
+.eb-gl-ru {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.eb-gl-en {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.eb-gl-close:focus { outline: none; }
+.eb-gl-play:focus { outline: none; }
+.eb-gl-close:focus-visible,
+.eb-gl-play:focus-visible { box-shadow: 0 0 0 2px var(--gl-c, var(--accent)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-gl-pop { animation: none; }
+  .eb-gl-word { transition: none; }
+}

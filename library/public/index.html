@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <title>Teacher Library · Sign in</title>
+  <meta name="description" content="Interactive English books for teachers. Sign in with your e-mail and the shared access code.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="modulepreload" href="/assets/lib.js">
+</head>
+<body class="page-login">
+  <header class="top">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="38" height="38">
+      <span class="brand-name"><strong>Teacher Library</strong><span>Библиотека учителя · Biblioteca profesorului</span></span>
+    </a>
+  </header>
+
+  <main class="login">
+    <div class="stage">
+      <section class="card" aria-labelledby="title">
+        <span class="ribbon" data-ribbon></span>
+        <p class="greet" data-greet>
+          <span class="visually-hidden">Welcome, teacher! <span lang="ru">Добро пожаловать!</span> <span lang="ro">Bine ați venit!</span></span>
+          <span class="greet-line" aria-hidden="true"><span class="greet-text">Welcome, teacher!</span><span class="caret"></span></span>
+        </p>
+        <h1 id="title">Sign in to your books</h1>
+        <p class="lead">Enter your e-mail and the access code you received.
+          <span class="tr">Введите почту и полученный код доступа.</span>
+          <span class="tr">Introduceți e-mailul și codul de acces primit.</span></p>
+
+        <div class="alert" id="alert" role="alert" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>
+          <div><strong id="alert-en"></strong><span id="alert-ru"></span><span id="alert-ro"></span></div>
+        </div>
+
+        <form method="post" action="/api/login" id="login-form" novalidate>
+          <label class="field" for="email">
+            <span class="field-label">Email <span class="tr">· Почта · E-mail</span></span>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@school.md" required>
+          </label>
+          <label class="field" for="code">
+            <span class="field-label">Access code <span class="tr">· Код доступа · Codul de acces</span></span>
+            <span class="input-wrap has-toggle">
+              <input id="code" name="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="Code · Код · Cod" required>
+              <button type="button" class="toggle" id="toggle-code" aria-pressed="false" aria-label="Show code">
+                <svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M10.6 6.1A9 9 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-2.9 3.6M6.4 7.6C3.9 9.3 2.5 12 2.5 12S6 18 12 18c1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </span>
+          </label>
+          <button class="btn btn-block" type="submit" id="submit">
+            <span>Open my books <span class="tr">· Войти · Intră</span></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg>
+          </button>
+        </form>
+
+        <p class="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+          <span>No personal password · one code for all teachers.
+            <span class="tr">Без личного пароля · Fără parolă personală</span></span>
+        </p>
+
+        <dl class="stats" id="stats" aria-label="Teachers in the library" hidden>
+          <div class="stat stat-online">
+            <dt><span class="stat-dot" aria-hidden="true"></span>Teachers online <span class="tr">Сейчас на сайте · Online acum</span></dt>
+            <dd id="stat-online">0</dd>
+          </div>
+          <div class="stat stat-used">
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17 14.3c2 .6 3.2 2.2 3.6 4.7"/></svg>Teachers used <span class="tr">Пользовались книгой · Au folosit cartea</span></dt>
+            <dd id="stat-used">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <aside class="side side-book" aria-labelledby="book-title">
+        <button type="button" class="book3d" aria-label="English 8: sign in to open the book">
+          <span class="book3d-body" aria-hidden="true">
+            <span class="book3d-back"></span>
+            <span class="book3d-edge"></span>
+            <span class="book3d-page">
+              <span class="book3d-page-unit">Unit 1</span>
+              <span class="book3d-page-title">School Traditions Around the World</span>
+              <span class="book3d-page-lines"></span>
+              <span class="book3d-page-cta">Sign in to read →</span>
+            </span>
+            <span class="book3d-cover"><img src="/assets/english-8-cover.jpg" alt="" width="320" height="417" decoding="async"></span>
+          </span>
+        </button>
+        <div class="book-meta">
+          <p class="side-label">Your book <span class="tr">Ваша книга · Cartea dvs.</span></p>
+          <h2 id="book-title">English 8</h2>
+          <p class="book-level">Level A 2.4 · Form 8</p>
+          <ul class="chips" aria-label="Inside the book">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14.5 4.5V9H19M8.5 13h7M8.5 16.5h5"/></svg>130 pages</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.8-5"/></svg>225 interactive activities</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="4" y="13.5" width="4" height="6" rx="1.6"/><rect x="16" y="13.5" width="4" height="6" rx="1.6"/></svg>Audio with subtitles</li>
+          </ul>
+        </div>
+      </aside>
+
+      <aside class="side side-word" aria-labelledby="wotd-title" hidden>
+        <p class="side-label" id="wotd-title">Word of the day <span class="tr">Слово дня · Cuvântul zilei</span></p>
+        <div class="wotd" data-wotd>
+          <button type="button" class="wotd-flip" aria-pressed="false" aria-describedby="wotd-help">
+            <span class="wotd-inner">
+              <span class="wotd-face wotd-front">
+                <span class="wotd-word" lang="en"></span>
+                <span class="wotd-ipa"></span>
+                <span class="wotd-pos"></span>
+                <span class="wotd-cta" id="wotd-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.5A7.5 7.5 0 0 0 5.3 9.8M5 15.5a7.5 7.5 0 0 0 13.7-1.3"/><path d="M19.5 4.5v4h-4M4.5 19.5v-4h4"/></svg>Turn over <span class="tr">· Перевод · Traducere</span></span>
+              </span>
+              <span class="wotd-face wotd-back" aria-hidden="true">
+                <span class="wotd-tr"><b>RU</b><span class="wotd-ru" lang="ru"></span></span>
+                <span class="wotd-tr"><b>RO</b><span class="wotd-ro" lang="ro"></span></span>
+                <span class="wotd-ex" lang="en"></span>
+                <span class="wotd-from"></span>
+              </span>
+            </span>
+          </button>
+          <button type="button" class="wotd-say" aria-label="Listen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.2 6.5a8 8 0 0 1 0 11"/></svg>
+          </button>
+        </div>
+        <button type="button" class="wotd-next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg>
+          <span>Another word <span class="tr">Другое слово · Alt cuvânt</span></span>
+        </button>
+        <p class="visually-hidden" id="wotd-live" aria-live="polite"></p>
+      </aside>
+    </div>
+  </main>
+
+  <div class="scene scene-login" data-scene="interactive">
+    <p class="scene-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V5.8a1.6 1.6 0 0 1 3.2 0v5.2l4.3.9a2 2 0 0 1 1.6 2.2l-.6 4.4a2.5 2.5 0 0 1-2.5 2.1h-4.2a2.5 2.5 0 0 1-2-1l-3.2-4.3a1.5 1.5 0 0 1 2.2-2z"/></svg>
+      <span>Explore the city: click a landmark.
+        <span class="tr">Нажмите на рисунок · Apăsați pe desen</span></span></p>
+  </div>
+
+  <footer class="foot">English 8 · Interactive Digital Adaptation by Elena Caranfil <a class="foot-admin" href="/admin">Administrator</a></footer>
+
+  <script src="/assets/login.js"></script>
+  <script src="/assets/stats.js"></script>
+  <script type="module" src="/assets/scene.js"></script>
+  <script type="module" src="/assets/landing.js"></script>
+</body>
+</html>

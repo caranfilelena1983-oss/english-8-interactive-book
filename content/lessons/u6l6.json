@@ -1,0 +1,134 @@
+{
+  "id": "u6l6", "unit": 6, "lesson": 6,
+  "title": "Let’s Change the Way We Live!", "pages": [110, 111, 112],
+  "hotspots": [
+    { "page": 110, "anchor": "3. Read", "icons": ["activity", "answers"], "activity": "u6l6-ex3" },
+    { "page": 111, "anchor": "4. Match", "icons": ["activity", "answers"], "activity": "u6l6-ex4" },
+    { "page": 111, "anchor": "pesticide UK", "at": [0.945, 0.33], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-pesticide-uk", "label": "UK pronunciation: pesticide" },
+    { "page": 111, "anchor": "pesticide US", "at": [0.978, 0.33], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-pesticide-us", "label": "US pronunciation: pesticide" },
+    { "page": 111, "anchor": "threaten UK", "at": [0.945, 0.3605], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-threaten-uk", "label": "UK pronunciation: threaten" },
+    { "page": 111, "anchor": "threaten US", "at": [0.978, 0.3605], "size": 0.03, "pointer": "fine", "icons": ["audio"], "audio": "word-threaten-us", "label": "US pronunciation: threaten" },
+    { "page": 111, "anchor": "PRONUNCIATION CHALLENGE (touch)", "at": [0.95, 0.293], "pointer": "coarse", "icons": ["audio"], "label": "Pronunciation Challenge: listen",
+      "choices": [
+        { "label": "pesticide", "options": [ { "label": "UK", "audio": "word-pesticide-uk" }, { "label": "US", "audio": "word-pesticide-us" } ] },
+        { "label": "threaten", "options": [ { "label": "UK", "audio": "word-threaten-uk" }, { "label": "US", "audio": "word-threaten-us" } ] }
+      ] },
+    { "page": 111, "anchor": "5. Work", "icons": ["answers"], "activity": "u6l6-ex5" },
+    { "page": 111, "anchor": "6. Read", "icons": ["answers"], "activity": "u6l6-ex6" },
+    { "page": 112, "anchor": "8. Complete", "icons": ["activity", "answers"], "activity": "u6l6-ex8" },
+    { "page": 112, "anchor": "9.", "icons": ["audio", "answers"], "activity": "u6l6-ex9", "audio": "u6l6-ex9", "label": "Listen: Interview with Imogen Napper" },
+    { "page": 112, "anchor": "10.Match", "icons": ["activity", "answers"], "activity": "u6l6-ex10" },
+    { "page": 112, "anchor": "11. Listen", "icons": ["audio", "activity", "answers"], "activity": "u6l6-ex11", "audio": "u6l6-ex9", "label": "Listen again: Interview with Imogen Napper" }
+  ],
+  "activities": [
+    { "id": "u6l6-ex1", "interactive": false, "ex": 1, "page": 110, "type": "open",
+      "instruction": "Give a definition of the word environment. What environmental problems are suggested by these photos?",
+      "items": [
+        { "prompt": "Give a definition of the word environment.",
+          "sample": "The environment is the natural world around us – the air, water and land in which people, animals and plants live." },
+        { "prompt": "What environmental problems are suggested by these photos?",
+          "sample": "Forest fires; air pollution (smog in a city – people wear masks); plastic pollution on beaches and in the sea; the danger to bees and other insects." }
+      ] },
+    { "id": "u6l6-ex2", "interactive": false, "ex": 2, "page": 110, "type": "open", "numbering": "letters",
+      "instruction": "Brainstorm in pairs.",
+      "items": [
+        { "prompt": "What environmental problems are there in your country or region? Which do you think are the most serious?",
+          "sample": "In Moldova there are problems with drought, the pollution of rivers and wells, cutting down forests, rubbish in the countryside and air pollution in the cities. I think the most serious are drought and water pollution." },
+        { "prompt": "What actions can people take to help solve them?",
+          "sample": "People can plant trees, save water, recycle and not leave rubbish in nature, use public transport and take part in clean-ups." }
+      ] },
+    { "id": "u6l6-ex3", "ex": 3, "page": 110, "type": "dragfill",
+      "instruction": "Read the text and fill in the missing parts of the sentences.",
+      "review": "The text keeps the book’s wording “On the one hand” (there is no “on the other hand”) and “As individual” (= As individuals).",
+      "bank": ["can compost their food", "widespread use of fertilisers and pesticides", "we are polluting our oceans with plastic and chemicals", "governments to take action to reduce pollution and improve the environment", "manufacture the things we need more efficiently", "we need to change the way we live"],
+      "text": "HOW CAN WE HELP PROTECT THE ENVIRONMENT?\nModern technology has many benefits – we can produce food more cheaply and in greater quantities, we can (1) {{0}} and we can travel and communicate more easily. On the one hand, our activities often have negative impacts on the environment. It is well known that (2) {{1}}, many species are dying out and natural areas are disappearing as cities spread. Scientists agree that we need to act in order to protect the world we live in before it’s too late. But how can we do this?\nMost people accept that for protecting the environment, (3) {{2}}. As individual, we can help the environment by living simpler: we can buy fewer things and keep them longer. We can also use public transport and only use cars and planes when necessary; we can eat locally-produced food and we can recycle more. People with their own houses and gardens (4) {{3}}, grow organic vegetables and invest in solar panels to provide energy.\nHowever, not everyone agrees that the responsibility for protecting the environment lies with individuals. They point out that most environmental destruction is caused by companies, not individual people. For example, many people are worried that (5) {{4}} threatens wildlife and pollutes soil and water, and that cutting down forests destroys the habitats of birds and animals. Also, pollution of the sea is often caused by waste from factories or by spills from oil tankers, and scientists warn that overfishing could lead to fish disappearing from the oceans.\nPeople believe that these things can be changed. We can do a lot as individuals to help the environment by behaving in a more responsible way. We also need (6) {{5}}. Just in this way, the world will become a better place to live in.",
+      "answers": ["manufacture the things we need more efficiently", "we are polluting our oceans with plastic and chemicals", "we need to change the way we live", "can compost their food", "widespread use of fertilisers and pesticides", "governments to take action to reduce pollution and improve the environment"],
+      "explain": "Each part is used once. (1) – e “we can manufacture the things we need more efficiently” – a benefit of modern technology, after we can. (2) – c “It is well known that we are polluting our oceans with plastic and chemicals, many species are dying out…” – a negative impact. (3) – f “Most people accept that for protecting the environment, we need to change the way we live.” – the next sentences say how. (4) – a “People with their own houses and gardens can compost their food, grow organic vegetables…” – a verb is needed (can compost … grow … invest). (5) – b “many people are worried that widespread use of fertilisers and pesticides threatens wildlife and pollutes soil and water” – a singular subject for threatens. (6) – d “We also need governments to take action to reduce pollution and improve the environment.” – need somebody to do something." },
+    { "id": "u6l6-ex4", "ex": 4, "page": 111, "type": "match",
+      "instruction": "Match four of the descriptions below with paragraphs 1-4 in the text. Bring arguments",
+      "review": "Paragraph 4 is keyed “Conclusion – author’s point of view”: it gives the author’s opinion (“We can do a lot… We also need governments to take action… Just in this way, the world will become a better place”) rather than restating the problem. Owner: confirm.",
+      "leftLabel": "Paragraph", "rightLabel": "Description",
+      "left": ["1 Modern technology has many benefits…", "2 Most people accept that for protecting the environment…", "3 However, not everyone agrees that the responsibility…", "4 People believe that these things can be changed…"],
+      "right": ["Introduction – stating the problem", "Introduction – giving author’s point of view", "How individuals can help protect the environment", "How large companies damage the environment", "How large companies can help the environment", "Conclusion – restating the problem", "Conclusion – author’s point of view"],
+      "answers": [0, 2, 3, 6],
+      "explain": "Paragraph 1 – Introduction – stating the problem: “our activities often have negative impacts on the environment… we need to act… But how can we do this?” Paragraph 2 – How individuals can help protect the environment: “As individual, we can help the environment by living simpler: we can buy fewer things… use public transport… recycle more.” Paragraph 3 – How large companies damage the environment: “most environmental destruction is caused by companies” – fertilisers and pesticides, cutting down forests, waste from factories, oil spills. Paragraph 4 – Conclusion – author’s point of view: “We can do a lot as individuals… We also need governments to take action… Just in this way, the world will become a better place to live in.” Three descriptions are not used: Introduction – giving author’s point of view; How large companies can help the environment; Conclusion – restating the problem." },
+    { "id": "u6l6-ex5", "interactive": false, "ex": 5, "page": 111, "type": "open",
+      "instruction": "Work in small groups. Create a graphic organiser to include all the tips regarding how we can help protect the environment mentioned in the text. Compare it with the graphic organisers created by other teams.",
+      "items": [
+        { "prompt": "Graphic organiser: how we can help protect the environment (tips from the text)",
+          "sample": "HOW CAN WE HELP?\n• As individuals – live simpler: buy fewer things and keep them longer; use public transport and only use cars and planes when necessary; eat locally-produced food; recycle more.\n• People with houses and gardens – compost their food; grow organic vegetables; invest in solar panels.\n• Everybody – behave in a more responsible way.\n• Governments – take action to reduce pollution and improve the environment." }
+      ] },
+    { "id": "u6l6-ex6", "interactive": false, "ex": 6, "page": 111, "type": "open",
+      "instruction": "Read the text again and complete the sentences.",
+      "items": [
+        { "prompt": "… in order to protect the world we live in before it’s too late.", "sample": "Scientists agree that we need to act in order to protect the world we live in before it’s too late." },
+        { "prompt": "… only use cars and planes when necessary.", "sample": "We can also use public transport and only use cars and planes when necessary." },
+        { "prompt": "… is caused by companies, not individual people.", "sample": "They point out that most environmental destruction is caused by companies, not individual people." },
+        { "prompt": "… by waste from factories or by spills from oil tankers.", "sample": "Also, pollution of the sea is often caused by waste from factories or by spills from oil tankers." },
+        { "prompt": "… things can be changed.", "sample": "People believe that these things can be changed." },
+        { "prompt": "… a better place to live in.", "sample": "Just in this way, the world will become a better place to live in." }
+      ] },
+    { "id": "u6l6-ex7", "interactive": false, "ex": 7, "page": 111, "type": "open",
+      "instruction": "Go around the class and find someone who does the following on a regular basis. Report your findings to the class.",
+      "items": [
+        { "prompt": "Find someone who… (recycles paper, bottles and metal; turns off unnecessary lights; rides a bicycle; has volunteered for an environmental event; has energy-saving bulbs in their home; unplugs their battery re-charger when it is not in use)",
+          "sample": "Questions: Do you recycle paper, bottles and metal? Do you turn off unnecessary lights? Do you ride a bicycle? Have you ever volunteered for an environmental event? Do you have energy-saving bulbs in your home? Do you unplug your battery re-charger when it is not in use? – Report: Ion recycles paper and bottles, and Maria rides a bicycle to school. Nobody in our group has volunteered for an environmental event yet." }
+      ] },
+    { "id": "u6l6-ex8", "ex": 8, "page": 112, "type": "typein",
+      "instruction": "Complete the following sentences with the correct form of the phrasal verbs.\ndie out, point out, cut down, take action, throw away, run out of",
+      "items": [
+        { "prompt": "Consumers {{}} around 50 billion plastic bags annually.", "accept": ["throw away"],
+          "explain": "throw away – Present Simple for a fact that happens every year (annually)." },
+        { "prompt": "This species has nearly {{}} because its habitat is being destroyed.", "accept": ["died out"],
+          "explain": "has nearly died out – Present Perfect (has + past participle)." },
+        { "prompt": "We will {{}} air long before we need food and water.", "accept": ["run out of"],
+          "explain": "will run out of – will + infinitive; run out of = have no more of something." },
+        { "prompt": "A lot of trees in our region {{}} long before we moved here.", "accept": ["had been cut down", "were cut down"],
+          "explain": "had been cut down – passive (the trees did not cut themselves) and Past Perfect, because it happened before we moved here; were cut down is also possible." },
+        { "prompt": "She tried in vain {{}} to him the unfairness of his actions.", "accept": ["to point out"],
+          "explain": "try + to-infinitive: “She tried in vain to point out to him the unfairness of his actions.”" },
+        { "prompt": "We have to {{}} till it’s not too late.", "accept": ["take action"],
+          "explain": "have to + infinitive: take action = do something to solve a problem." }
+      ] },
+    { "id": "u6l6-ex9", "interactive": false, "ex": 9, "page": 112, "type": "open",
+      "instruction": "Imogen Napper is a National Geographic explorer. What questions would you ask if you had the chance to interview her. Listen to the interview and compare.",
+      "audio": "u6l6-ex9",
+      "items": [
+        { "prompt": "Your questions", "sample": "What made you interested in plastic pollution? Where have you studied it? What can teenagers do to use less plastic? Is it possible to live without plastic?" },
+        { "prompt": "The questions in the interview", "sample": "Amelia asks: “Can we do it better?”, “So, what better packaging choices can we make?” and “But sometimes plastic is completely unavoidable. So, what do we do then?” Imogen answers that we can switch to reusable or refillable packs, choose larger family sizes, look for packaging with less plastic (cardboard tubes, shampoo bars) or with recycled plastic, and check the information on the pack." }
+      ] },
+    { "id": "u6l6-ex10", "ex": 10, "page": 112, "type": "match",
+      "instruction": "Match the halves of the sentences.",
+      "left": ["The litter and plastic packaging", "I even explore the", "We also look for", "Shampoo bar packing is", "I look for packaging that", "Check the information"],
+      "right": ["sources pollution in the Ganges.", "paper or cardboard and therefore plastic free.", "has a high percentage of recycled plastics.", "seems to be getting worse.", "on the pack.", "packaging that has less impact on the planet."],
+      "answers": [3, 0, 5, 1, 2, 4],
+      "explain": "1 – d “The litter and plastic packaging seems to be getting worse.” 2 – a “I’ve even explored the sources of plastic pollution in the Ganges.” 3 – f “we also look for packaging that has less impact on the planet.” 4 – b “shampoo bar packaging is paper or cardboard and therefore plastic free.” 5 – c “look for packaging that has a high percentage of recycled plastics” 6 – e “always check the information on the pack”. (The halves are printed slightly differently from the interview.)" },
+    { "id": "u6l6-ex11", "ex": 11, "page": 112, "type": "order",
+      "instruction": "Listen again and order the sentences.",
+      "audio": "u6l6-ex9",
+      "items": [
+        { "pieces": ["We can take one green step of our own and make more sustainable choices every day.", "You could switch to reusable or refillable packs which uses a lot less plastic.", "And you know, the average person uses 800 shampoo bottles in their lifetime.", "Tubes can integrate cardboard from responsible sources can use around half of the amount of plastic.", "We can change our habits and our relationship with packaging.", "Choosing larger family sizes can also help."], "answer": [4, 1, 5, 3, 2, 0], "join": "\n",
+          "explain": "The order in the interview: 1 “We can change our habits and our relationship with packaging.” 2 “we could switch to reusable or refillable packs which use a lot less plastic.” 3 “Choosing larger family sizes can also help.” 4 “Tubes can integrate cardboard from responsible sources and use around half of the amount of plastic.” 5 “And you know, the average person uses 800 shampoo bottles in their lifetime.” 6 “we can all take one green step of our own and make more sustainable choices every day.” (Amelia’s last words)." }
+      ] },
+    { "id": "u6l6-ex12", "interactive": false, "ex": 12, "page": 112, "type": "open",
+      "instruction": "Find an online footprint calculator. Measure how much of the resources of the planet you and your family consume on a regular basis. Create a monthly plan to reduce your consumption. Design an infographic which will explain your plan of action according to the example on page 124. Present it to your colleagues. Some ideas to inspire you: use more public transportation; buy less packaged food; consume less electricity; print fewer pages; recycle clothes; plant flowers and trees.",
+      "items": [
+        { "prompt": "Infographic: our monthly plan (page 124)",
+          "sample": "OUR GREEN MONTH\nWeek 1 – Transport: walk or take the bus to school; the car only at weekends.\nWeek 2 – Food: buy less packaged food, take our own bags to the market.\nWeek 3 – Energy: turn off unnecessary lights, unplug chargers – target: 10% less electricity.\nWeek 4 – Waste: print fewer pages, recycle clothes, plant two trees in the yard.\nKey number: our footprint result before and after the month." }
+      ] }
+  ],
+  "glossary": [
+    { "page": 110, "text": "die out", "nth": 0, "ipa": "/ˌdaɪ ˈaʊt/", "ru": "вымирать, исчезать", "en": "to stop existing, for example when the last animals of a kind die", "audio": "word-die-out-uk" },
+    { "page": 110, "text": "compost", "nth": 0, "ipa": "/ˈkɒmpɒst/", "ru": "компост", "en": "a mixture of rotten plants and food that is added to soil", "audio": "word-compost-uk" },
+    { "page": 110, "text": "compost", "nth": 1, "ipa": "/ˈkɒmpɒst/", "ru": "компостировать", "en": "to make plant and food waste into compost", "audio": "word-compost-uk" },
+    { "page": 110, "text": "environment", "nth": 0, "ipa": "/ɪnˈvaɪrənmənt/", "hideMeaning": true, "audio": "word-environment-uk" },
+    { "page": 111, "text": "pesticide", "nth": 0, "ipa": "/ˈpestɪsaɪd/", "ru": "пестицид", "en": "a chemical used to kill insects that damage plants", "audio": "word-pesticide-uk" },
+    { "page": 111, "text": "threaten", "nth": 0, "ipa": "/ˈθretn/", "ru": "угрожать", "en": "to be likely to harm or destroy something", "audio": "word-threaten-uk" },
+    { "page": 112, "text": "die out", "nth": 0, "ipa": "/ˌdaɪ ˈaʊt/", "hideMeaning": true, "audio": "word-die-out-uk" },
+    { "page": 112, "text": "point out", "nth": 0, "ipa": "/ˌpɔɪnt ˈaʊt/", "hideMeaning": true, "audio": "word-point-out-uk" },
+    { "page": 112, "text": "cut down", "nth": 0, "ipa": "/ˌkʌt ˈdaʊn/", "hideMeaning": true, "audio": "word-cut-down-uk" },
+    { "page": 112, "text": "take action", "nth": 0, "ipa": "/ˌteɪk ˈækʃn/", "hideMeaning": true, "audio": "word-take-action-uk" },
+    { "page": 112, "text": "throw away", "nth": 0, "ipa": "/ˌθrəʊ əˈweɪ/", "hideMeaning": true, "audio": "word-throw-away-uk" },
+    { "page": 112, "text": "run out of", "nth": 0, "ipa": "/ˌrʌn ˈaʊt əv/", "hideMeaning": true, "audio": "word-run-out-of-uk" }
+  ]
+}

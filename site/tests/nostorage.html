@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- TEST PAGE (Task 11, step 3): the full book with browser storage blocked.
+       Body and script list mirror site/index.html; <base> makes every path resolve to site/.
+       localStorage access throws; add ?all to also block sessionStorage.
+       Expected: book, activities, audio, notes work; no uncaught errors in the console. -->
+  <base href="../">
+  <script>
+    (function () {
+      function blocked() { throw new Error('blocked'); }
+      Object.defineProperty(window, 'localStorage', { get: blocked, configurable: true });
+      if (/[?&]all(=|&|$)/.test(location.search)) {
+        Object.defineProperty(window, 'sessionStorage', { get: blocked, configurable: true });
+      }
+      window.__ebUncaught = [];
+      window.addEventListener('error', function (e) { window.__ebUncaught.push(String(e.message)); });
+      window.addEventListener('unhandledrejection', function (e) { window.__ebUncaught.push('rejection: ' + e.reason); });
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TEST · storage blocked · English 8</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/reader.css">
+  <link rel="stylesheet" href="css/activity.css">
+  <link rel="stylesheet" href="css/types.css">
+  <link rel="stylesheet" href="css/hotspots.css">
+  <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/annotate.css">
+  <link rel="stylesheet" href="css/glossary.css">
+  <link rel="stylesheet" href="css/cover.css">
+</head>
+<body>
+  <div class="eb-app" id="eb-app">
+
+    <header class="eb-bar eb-topbar">
+      <div class="eb-brand">
+        <svg class="eb-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <path d="M7 10.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v12c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M16 11.3v12" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+        <span class="eb-title">English 8 · Student's Book</span>
+      </div>
+      <div class="eb-topbar-end">
+        <span class="eb-pageinfo" id="eb-pageinfo" aria-live="polite"></span>
+        <button type="button" class="eb-btn" data-action="bookmark" id="eb-bookmark" title="Bookmarks" aria-label="Bookmarks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="eb-stage" id="eb-stage">
+      <div class="eb-viewport" id="eb-viewport">
+        <div class="eb-zoomer" id="eb-zoomer">
+          <div class="eb-spread" id="eb-spread"></div>
+        </div>
+      </div>
+      <button type="button" class="eb-nav eb-nav-prev" id="eb-prev" title="Previous page" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <button type="button" class="eb-nav eb-nav-next" id="eb-next" title="Next page" aria-label="Next page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+      </button>
+      <!-- Reserved: annotation tools button (Task 9) mounts here, bottom-left of the stage. -->
+      <div class="eb-fab-slot" id="eb-fab-slot">
+        <button type="button" class="eb-fab" data-action="annotate" id="eb-annotate" title="Annotate" aria-label="Annotate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4L8.5 19.5H4.5v-4z"/><path d="M13 7l4 4"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <footer class="eb-bar eb-bottombar">
+      <div class="eb-group">
+        <button type="button" class="eb-btn eb-btn-text" id="eb-back" title="Back to previous place" aria-label="Back" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg>
+          <span class="eb-label">Back</span>
+        </button>
+        <button type="button" class="eb-btn eb-btn-text" id="eb-contents" title="Contents" aria-label="Contents" aria-expanded="false" aria-controls="eb-drawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/></svg>
+          <span class="eb-label">Contents</span>
+        </button>
+      </div>
+
+      <div class="eb-group eb-group-mid">
+        <form class="eb-goto" id="eb-goto" autocomplete="off">
+          <label class="eb-goto-label" for="eb-goto-input">Go to page</label>
+          <input id="eb-goto-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="Page" title="Go to page" aria-label="Go to page">
+          <button type="submit" class="eb-btn eb-btn-sm" title="Go" aria-label="Go">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg>
+          </button>
+        </form>
+
+        <div class="eb-seg" id="eb-layout" role="group" aria-label="Page layout">
+          <button type="button" class="eb-btn" id="eb-single" title="Single page" aria-label="Single page" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.5" width="10" height="17" rx="1.5"/></svg>
+          </button>
+          <button type="button" class="eb-btn" id="eb-double" title="Two-page spread" aria-label="Two-page spread" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="9" height="15" rx="1.2"/><rect x="12.5" y="4.5" width="9" height="15" rx="1.2"/></svg>
+          </button>
+        </div>
+
+        <div class="eb-zoom" role="group" aria-label="Zoom">
+          <button type="button" class="eb-btn" id="eb-zoom-out" title="Zoom out" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6"/></svg>
+          </button>
+          <span class="eb-zoom-value" id="eb-zoom-value">100%</span>
+          <button type="button" class="eb-btn" id="eb-zoom-in" title="Zoom in" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="eb-btn" id="eb-fullscreen" title="Full screen" aria-label="Full screen">
+          <svg class="eb-ico-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="eb-ico-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
+      </div>
+
+      <div class="eb-group">
+        <button type="button" class="eb-btn eb-btn-text" data-action="timer" id="eb-timer" title="Timer" aria-label="Timer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6l1.5-1.5"/></svg>
+          <span class="eb-label">Timer</span>
+        </button>
+      </div>
+    </footer>
+
+    <div class="eb-scrim" id="eb-scrim"></div>
+    <aside class="eb-drawer" id="eb-drawer" role="dialog" aria-modal="true" aria-labelledby="eb-drawer-title">
+      <div class="eb-drawer-head">
+        <h2 class="eb-drawer-title" id="eb-drawer-title">Contents</h2>
+        <button type="button" class="eb-btn" id="eb-drawer-close" title="Close" aria-label="Close contents">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <nav class="eb-toc" id="eb-toc" aria-label="Table of contents"></nav>
+    </aside>
+  </div>
+
+  <script src="data/book.js"></script>
+  <script src="data/cover.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/answers.js"></script>
+  <script src="js/reader/reader.js"></script>
+  <script src="js/reader/answers-panel.js"></script>
+  <script src="js/reader/hotspots.js"></script>
+  <script src="js/reader/annotate.js"></script>
+  <script src="js/reader/bookmarks.js"></script>
+  <script src="js/reader/timer.js"></script>
+  <script src="js/reader/glossary.js"></script>
+  <script src="js/reader/credit.js"></script>
+  <script src="js/reader/cover.js"></script>
+  <script src="js/player/audio-player.js"></script>
+  <script src="js/activities/shell.js"></script>
+  <script src="js/activities/types/kit.js"></script>
+  <script src="js/activities/types/single.js"></script>
+  <script src="js/activities/types/typein.js"></script>
+  <script src="js/activities/types/dragfill.js"></script>
+  <script src="js/activities/types/correct.js"></script>
+  <script src="js/activities/types/open.js"></script>
+</body>
+</html>

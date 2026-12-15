@@ -1,0 +1,665 @@
+/* Title page (js/reader/titlepage.js): two HTML pages after the cover.
+   Everything is sized in em; the reader sets the root's font-size to 1 % of the page width, so
+   1em = 1 % of the page width and the page scales with zoom like the printed pages.
+   Stacking inside .eb-page: the root is z 0 (like a page image); ink and notes stay above.
+   Palette sampled from the cover / inner title (p000, p001): peach, navy, teal. */
+
+.eb-tp {
+  --tp-peach: #f9b670;
+  --tp-peach-deep: #e8913a;
+  --tp-peach-soft: #fff5ea;
+  --tp-navy: #1f2a55;
+  --tp-teal: #5db4cf;
+  --tp-teal-deep: #2b7f9e;
+  --tp-ink: #2b3040;
+  --tp-muted: #626877;
+  --tp-hair: #ece6de;
+  --tp-display: "Bahnschrift", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --tp-condensed: "Bahnschrift Condensed", "Bahnschrift", "Roboto Condensed", sans-serif-condensed,
+    "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --tp-serif: Georgia, "Times New Roman", serif;
+  --tp-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  color: var(--tp-ink);
+  font-family: var(--tp-sans);
+  font-size: 7px;            /* replaced by reader.js: 1 % of the page width */
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.eb-tp * { box-sizing: border-box; }
+/* reset with zero specificity, so the component rules below always win */
+:where(.eb-tp) :where(h1, h2, h3, h4, p, ul, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+:where(.eb-tp) :where(ul) { list-style: none; }
+
+/* thin peach frame line along the outer edge of each page */
+.eb-tp::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.1em;
+  background: linear-gradient(90deg, var(--tp-peach), #f6c58f 60%, var(--tp-teal));
+}
+
+/* ---------------- page A: hero ---------------- */
+
+.eb-tp-hero {
+  position: relative;
+  flex: none;
+  padding: 9em 8em 15em;
+  background: linear-gradient(160deg, #fbc485 0%, var(--tp-peach) 55%, #f4a75c 100%);
+  color: #fff;
+  overflow: hidden;
+}
+.eb-tp-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.eb-tp-sun { fill: rgba(255, 255, 255, .16); }
+.eb-tp-sun-ring { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: .25; }
+.eb-tp-cable { fill: none; stroke: rgba(255, 255, 255, .34); stroke-width: .28; }
+.eb-tp-cable-2 { stroke: rgba(255, 255, 255, .2); }
+.eb-tp-tower { fill: rgba(255, 255, 255, .13); stroke: none; }
+.eb-tp-deck { stroke: rgba(255, 255, 255, .3); stroke-width: .3; }
+
+.eb-tp-titlerow {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2em 2.5em;
+}
+.eb-tp-title {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: .14em;
+  font-family: var(--tp-condensed);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: 16em;
+  line-height: .8;
+  letter-spacing: -.012em;
+  white-space: nowrap;
+}
+.eb-tp-title-word {
+  color: #fff;
+  text-shadow: 0 .02em .06em rgba(160, 80, 10, .18);
+}
+.eb-tp-title-num { color: var(--tp-navy); }
+
+.eb-tp-sub {
+  position: relative;
+  margin-top: .45em;   /* own em: 1em here = 3.3 % of the page width */
+  padding-top: .4em;
+  border-top: .07em solid rgba(255, 255, 255, .7);
+  font-family: var(--tp-display);
+  font-weight: 700;
+  font-size: 3.3em;
+  line-height: 1.1;
+  letter-spacing: .16em;
+  color: var(--tp-navy);
+  white-space: nowrap;
+}
+
+/* cover-style level badge: navy LEVEL strip, teal block, big A, 2.4 / Form 8 */
+.eb-tp-badge {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: 7.4em;
+  margin-bottom: .4em;
+  border-radius: .5em;
+  overflow: hidden;
+  background: var(--tp-teal);
+  color: #fff;
+  box-shadow: 0 .6em 1.6em rgba(31, 42, 85, .18);
+}
+.eb-tp-badge-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1em;
+  background: var(--tp-navy);
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.eb-tp-badge-letter {
+  display: flex;
+  align-items: center;
+  padding: 0 .12em 0 .3em;
+  font-family: var(--tp-display);
+  font-weight: 700;
+  font-size: 6.5em;
+  line-height: 1;
+  color: var(--tp-navy);
+}
+.eb-tp-badge-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .25em;
+  padding: 0 1.5em 0 .5em;
+}
+.eb-tp-badge-num {
+  font-family: var(--tp-display);
+  font-size: 2.6em;
+  font-weight: 600;
+  line-height: 1;
+}
+.eb-tp-badge-form {
+  font-family: var(--tp-display);
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tp-navy);
+  white-space: nowrap;
+}
+
+.eb-tp-tagline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  margin-top: .55em;
+  font-family: var(--tp-serif);
+  font-style: italic;
+  font-size: 2.45em;
+  line-height: 1.25;
+  color: var(--tp-navy);
+}
+.eb-tp-tagline::before {
+  content: "";
+  flex: none;
+  width: 2.2em;
+  height: .06em;
+  background: var(--tp-navy);
+  opacity: .55;
+}
+
+/* ---------------- page A: author card ---------------- */
+
+.eb-tp-author {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  grid-template-columns: 28em minmax(0, 1fr);
+  grid-template-areas: "photo who" "details details";
+  column-gap: 4em;
+  row-gap: 2.6em;
+  margin: -10em 6.5em 0;
+  padding: 3.2em 4.2em 3.2em;
+  border-radius: 2.6em;
+  background: #fff;
+  box-shadow: 0 .3em 1em rgba(31, 42, 85, .06), 0 2em 5em rgba(31, 42, 85, .16);
+}
+
+.eb-tp-photo {
+  grid-area: photo;
+  position: relative;
+  width: 28em;
+  height: 35em;
+  margin-top: -6em;
+  border-radius: 14em 14em 2em 2em;
+  background: var(--tp-peach-soft);
+  box-shadow: 0 0 0 .7em #fff, 0 0 0 .95em var(--tp-peach), 0 1.6em 3.2em rgba(31, 42, 85, .25);
+  overflow: hidden;
+}
+.eb-tp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  -webkit-user-drag: none;
+}
+
+.eb-tp-who {
+  grid-area: who;
+  align-self: center;
+  min-width: 0;
+}
+.eb-tp-by {
+  font-size: 1.3em;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--tp-teal-deep);
+}
+.eb-tp-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: .35em;
+  margin-top: .5em;
+  color: var(--tp-navy);
+  line-height: .95;
+}
+.eb-tp-name-pre {
+  font-family: var(--tp-serif);
+  font-style: italic;
+  font-size: 3em;
+  color: var(--tp-peach-deep);
+}
+.eb-tp-name-main {
+  font-family: var(--tp-condensed);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: 6.6em;
+  letter-spacing: .02em;
+}
+.eb-tp-roles {
+  margin-top: 1.3em;
+  padding-top: 1.3em;
+  border-top: .12em solid var(--tp-hair);
+}
+.eb-tp-roles li {
+  position: relative;
+  padding-left: 1.2em;
+  font-size: 1.65em;
+  line-height: 1.4;
+}
+.eb-tp-roles li + li { margin-top: .45em; }
+.eb-tp-roles li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .52em;
+  width: .42em;
+  height: .42em;
+  border-radius: .1em;
+  background: var(--tp-peach);
+  transform: rotate(45deg);
+}
+.eb-tp-roles li:first-child { font-weight: 600; color: var(--tp-navy); }
+
+.eb-tp-details {
+  grid-area: details;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  column-gap: 4em;
+  row-gap: 1.8em;
+  padding-top: 2.4em;
+  border-top: .12em solid var(--tp-hair);
+}
+.eb-tp-detail {
+  min-width: 0;
+  padding-left: 1.4em;
+  border-left: .3em solid var(--tp-peach);
+}
+.eb-tp-detail:nth-child(2n) { border-left-color: var(--tp-teal); }
+.eb-tp-detail dt {
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tp-teal-deep);
+  line-height: 1.3;
+}
+.eb-tp-detail dd {
+  margin-top: .35em;
+  font-size: 1.62em;
+  line-height: 1.4;
+}
+.eb-tp-detail dd span { display: block; }
+.eb-tp-detail dd span + span { color: var(--tp-muted); }
+
+/* ---------------- sections (both pages) ---------------- */
+
+.eb-tp-sec { position: relative; flex: none; }
+.eb-tp-sec-head {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.3;
+  color: var(--tp-navy);
+}
+.eb-tp-sec-head::before {
+  content: "";
+  flex: none;
+  width: 2.4em;
+  height: .32em;
+  border-radius: .2em;
+  background: var(--tp-peach);
+}
+.eb-tp-sec-body { margin-top: 1.6em; }
+.eb-tp-p {
+  font-size: 1.55em;
+  line-height: 1.55;
+  text-align: left;
+}
+.eb-tp-p + .eb-tp-p { margin-top: .7em; }
+
+/* page A: brief description, two columns, first letter in peach */
+.eb-tp-sec-description { margin: 4.6em 8em 0; }
+.eb-tp-sec-description .eb-tp-p { font-size: 1.68em; }
+.eb-tp-sec-description .eb-tp-sec-body {
+  column-count: 2;
+  column-gap: 4.5em;
+  column-rule: .1em solid var(--tp-hair);
+}
+.eb-tp-sec-description .eb-tp-p:first-child::first-letter {
+  float: left;
+  margin: .06em .12em 0 0;
+  font-family: var(--tp-serif);
+  font-size: 3.35em;
+  line-height: .8;
+  color: var(--tp-peach-deep);
+}
+
+/* ---------------- page B ---------------- */
+
+.eb-tp-b { padding-bottom: 4em; }
+.eb-tp-runner {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2em;
+  margin: 5em 8em 0;
+  padding-bottom: 1.4em;
+  border-bottom: .3em solid var(--tp-peach);
+}
+.eb-tp-runner-title {
+  font-family: var(--tp-condensed);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 1;
+  color: var(--tp-navy);
+}
+.eb-tp-runner-sub {
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: var(--tp-teal-deep);
+}
+
+.eb-tp-sec-problem { margin: 4em 8em 0; }
+.eb-tp-sec-problem .eb-tp-sec-body {
+  column-count: 2;
+  column-gap: 4.5em;
+  column-rule: .1em solid var(--tp-hair);
+}
+.eb-tp-sec-problem .eb-tp-p { font-size: 1.64em; }
+.eb-tp-ul {
+  margin: .9em 0 1.1em;
+  break-inside: avoid;
+}
+.eb-tp-ul li {
+  position: relative;
+  padding-left: 1.25em;
+  font-size: 1.64em;
+  line-height: 1.45;
+}
+.eb-tp-ul li + li { margin-top: .35em; }
+.eb-tp-ul li::before {
+  content: "";
+  position: absolute;
+  left: .15em;
+  top: .55em;
+  width: .42em;
+  height: .42em;
+  border-radius: 50%;
+  background: var(--tp-peach);
+}
+.eb-tp-h {
+  break-after: avoid;
+  margin: .5em 0 .2em;   /* own em (2.3 % of the page width) */
+  font-family: var(--tp-serif);
+  font-style: italic;
+  font-size: 2.3em;
+  line-height: 1.2;
+  color: var(--tp-navy);
+}
+/* the competences list after "Curriculum Alignment": teal ticks in a soft panel */
+.eb-tp-h ~ .eb-tp-ul {
+  padding: 1.1em 1.4em;
+  border-radius: 1.2em;
+  background: #eef7fa;
+}
+.eb-tp-h ~ .eb-tp-ul li { padding-left: 1.5em; }
+.eb-tp-h ~ .eb-tp-ul li::before {
+  left: .1em;
+  top: .32em;
+  width: .38em;
+  height: .7em;
+  border-radius: 0;
+  background: none;
+  border: solid var(--tp-teal-deep);
+  border-width: 0 .14em .14em 0;
+  transform: rotate(45deg);
+}
+
+.eb-tp-sec-copyright {
+  margin: auto 8em 0;
+  padding: 2.6em 3.4em 2.7em;
+  border-radius: 2em;
+  background: var(--tp-peach-soft);
+  border: .12em solid #f6dfc4;
+}
+.eb-tp-sec-copyright .eb-tp-sec-head { font-size: 1.45em; }
+.eb-tp-sec-copyright .eb-tp-sec-body { margin-top: 1.5em; }
+.eb-tp-dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.8em;
+  row-gap: .5em;
+  margin-bottom: 1.05em;
+  padding-bottom: 1.05em;
+  border-bottom: .1em solid #f0d6b8;
+}
+.eb-tp-dl dt {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--tp-navy);
+}
+.eb-tp-dl dd { font-size: 1.5em; }
+.eb-tp-sec-copyright .eb-tp-p {
+  font-size: 1.45em;
+  line-height: 1.5;
+  color: #4a4f5c;
+}
+.eb-tp-sec-copyright .eb-tp-p + .eb-tp-p { margin-top: .35em; }
+
+/* ---------------- page B: teacher questionnaire banner (right under the running head) ----------------
+   A wide navy card the whole width of the text: peach badge with a speech-bubble-and-star icon,
+   "FOR TEACHERS" kicker, the label in large white type, a one-line hint, and a peach "Open" pill.
+   The whole card is the button. On touch the hit area is at least 44 px (::before). */
+
+.eb-tp-fb {
+  flex: none;
+  margin: 3em 8em 0;
+}
+.eb-tp-fb-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.2em;
+  width: 100%;
+  min-height: 11em;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1.6em 2.4em 1.6em 1.8em;
+  border: 0;
+  border-radius: 2em;
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgba(93, 180, 207, .35) 0%, rgba(93, 180, 207, 0) 55%),
+    linear-gradient(135deg, #34478c 0%, var(--tp-navy) 65%);
+  color: #fff;
+  font: inherit;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 .8em 2em rgba(31, 42, 85, .3), 0 0 0 .4em rgba(249, 182, 112, .55),
+    inset 0 -.3em 0 rgba(0, 0, 0, .22);
+  transition: transform .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.eb-tp-fb-btn::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((11em - 44px) / 2));
+  border-radius: inherit;
+}
+.eb-tp-fb-btn:hover {
+  transform: translateY(-.3em);
+  box-shadow: 0 1.2em 2.6em rgba(31, 42, 85, .36), 0 0 0 .55em rgba(249, 182, 112, .8),
+    inset 0 -.3em 0 rgba(0, 0, 0, .22);
+}
+.eb-tp-fb-btn:active {
+  transform: translateY(.05em);
+  box-shadow: 0 .3em .8em rgba(31, 42, 85, .3), 0 0 0 .4em rgba(249, 182, 112, .7),
+    inset 0 .2em .4em rgba(0, 0, 0, .25);
+}
+.eb-tp-fb-btn:focus { outline: none; }
+.eb-tp-fb-btn:focus-visible {
+  outline: max(.45em, 3px) solid var(--tp-teal);
+  outline-offset: max(.6em, 3px);
+}
+.eb-tp-fb-badge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 7.4em;
+  height: 7.4em;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fbc485, var(--tp-peach) 60%, #f4a75c);
+  box-shadow: inset 0 0 0 .22em rgba(255, 255, 255, .4), 0 .4em 1em rgba(0, 0, 0, .25);
+}
+.eb-tp-fb-icon { width: 4.4em; height: 4.4em; overflow: visible; }
+.eb-tp-fb-bubble { fill: #fff; }
+.eb-tp-fb-star { fill: var(--tp-peach-deep); }
+.eb-tp-fb-text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: .35em;
+  min-width: 0;
+}
+.eb-tp-fb-kicker {
+  font-size: 1.3em;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--tp-peach);
+}
+/* the label: never wider than the card, whatever font the viewer's computer substitutes */
+.eb-tp-fb-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  font-family: var(--tp-display);
+  font-size: 3.2em;
+  font-weight: 700;
+  letter-spacing: .005em;
+  line-height: 1.08;
+}
+.eb-tp-fb-label > * { overflow-wrap: anywhere; }
+.eb-tp-fb-sep { display: none; }
+.eb-tp-fb-ro { color: #ffd2a1; }
+.eb-tp-fb-hint {
+  font-size: 1.45em;
+  line-height: 1.35;
+  color: #dfe5f5;
+}
+.eb-tp-fb-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .55em 1.1em .55em 1.3em;
+  border-radius: 99em;
+  background: var(--tp-peach);
+  color: var(--tp-navy);
+  font-family: var(--tp-display);
+  font-size: 2em;
+  font-weight: 700;
+  box-shadow: inset 0 -.14em 0 rgba(0, 0, 0, .14);
+  transition: background .18s ease;
+}
+.eb-tp-fb-go::after {
+  content: "";
+  width: .45em;
+  height: .45em;
+  border-top: .16em solid currentColor;
+  border-right: .16em solid currentColor;
+  transform: rotate(45deg);
+}
+.eb-tp-fb-btn:hover .eb-tp-fb-go { background: #ffc98c; }
+/* a peach ring breathes three times when the page first appears */
+.eb-tp.is-enter .eb-tp-fb-btn { animation: eb-tp-fb-call 1.5s ease-out .9s 3; }
+@keyframes eb-tp-fb-call {
+  0% { box-shadow: 0 .8em 2em rgba(31, 42, 85, .3), 0 0 0 .4em rgba(249, 182, 112, .9),
+    inset 0 -.3em 0 rgba(0, 0, 0, .22); }
+  100% { box-shadow: 0 .8em 2em rgba(31, 42, 85, .3), 0 0 0 2.4em rgba(249, 182, 112, 0),
+    inset 0 -.3em 0 rgba(0, 0, 0, .22); }
+}
+/* the stage toast (hotspots.css) is positioned from left: 50%, so it would wrap at half the width */
+.eb-tp-fb-toast { width: max-content; max-width: calc(100% - 32px); border-radius: 16px; text-align: center; }
+@media (hover: none) {
+  .eb-tp-fb-btn:hover { transform: none; }
+}
+
+/* ---------------- entrance (once per view; none under reduced motion) ---------------- */
+
+.eb-tp.is-enter > *,
+.eb-tp.is-enter .eb-tp-hero > * {
+  animation: eb-tp-rise .6s cubic-bezier(.2, .7, .2, 1) both;
+}
+.eb-tp.is-enter .eb-tp-hero > .eb-tp-art { animation-name: eb-tp-fade; }
+.eb-tp.is-enter .eb-tp-hero > :nth-child(2) { animation-delay: .05s; }
+.eb-tp.is-enter .eb-tp-hero > :nth-child(3) { animation-delay: .14s; }
+.eb-tp.is-enter .eb-tp-hero > :nth-child(4) { animation-delay: .22s; }
+.eb-tp.is-enter > :nth-child(2) { animation-delay: .2s; }
+.eb-tp.is-enter > :nth-child(3) { animation-delay: .3s; }
+.eb-tp.is-enter > :nth-child(4) { animation-delay: .38s; }
+.eb-tp.is-enter > .eb-tp-hero { animation-name: eb-tp-fade; }
+@keyframes eb-tp-rise {
+  from { opacity: 0; transform: translateY(1.6em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes eb-tp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-tp.is-enter > *,
+  .eb-tp.is-enter .eb-tp-hero > *,
+  .eb-tp.is-enter .eb-tp-fb-btn { animation: none; }
+  .eb-tp-fb-btn { transition: none; }
+}
+
+/* page-turn copy (reader.js flip layer) */
+.eb-flip-virtual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}

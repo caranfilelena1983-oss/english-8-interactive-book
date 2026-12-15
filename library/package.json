@@ -1,0 +1,11 @@
+{
+  "name": "teacher-library",
+  "private": true,
+  "type": "module",
+  "description": "Closed teacher library on Cloudflare Pages: e-mail + shared access code -> My books -> the English 8 e-book.",
+  "scripts": {
+    "test": "node --test tests/",
+    "build": "python -E -P build.py",
+    "dev": "npx wrangler pages dev public --kv LOGINS --port 8788"
+  }
+}

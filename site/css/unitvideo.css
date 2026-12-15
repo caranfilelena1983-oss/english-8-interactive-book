@@ -1,0 +1,470 @@
+/* Unit opener page with the intro video (js/reader/unitvideo.js).
+   The page: everything is sized in em; the reader sets the root's font-size to 1 % of the page
+   width (the page is 100em x 130em), so it scales with zoom like the printed pages.
+   --uv-c is the unit's colour, --uv-a its light accent (set inline per unit).
+   Stacking inside .eb-page: the root is z 0 (like a page image); ink stays above.
+   The player window (.eb-uv-modal) is z 120: above the book, the drawer and activity windows. */
+
+.eb-uv {
+  --uv-c: #7b4fa0;
+  --uv-a: #f7b572;
+  --uv-ink: #20242f;
+  --uv-muted: #5d6372;
+  --uv-serif: Georgia, "Times New Roman", serif;
+  --uv-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 5.8em 8em 0;
+  background: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--uv-c) 15%, #fff) 0, #fff 47em);
+  color: var(--uv-ink);
+  font-family: var(--uv-sans);
+  font-size: 7px;            /* replaced by reader.js: 1 % of the page width */
+  line-height: 1.4;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.eb-uv * { box-sizing: border-box; }
+:where(.eb-uv) :where(h2, h3, p, ul, ol) {
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+:where(.eb-uv) :where(ul, ol) { list-style: none; }
+:where(.eb-uv) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the unit's number, very large and faint, behind the heading */
+.eb-uv-ghost {
+  position: absolute;
+  top: -0.17em;
+  right: 0.12em;
+  font: 700 46em/1 var(--uv-serif);
+  color: var(--uv-c);
+  opacity: .1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.eb-uv-head { position: relative; }
+.eb-uv-kicker {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  font-size: 2.5em;
+  font-weight: 700;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--uv-c);
+}
+.eb-uv-kicker::after {
+  content: "";
+  width: 3.4em;
+  height: .16em;
+  border-radius: 1em;
+  background: var(--uv-a);
+}
+.eb-uv-title {
+  margin-top: .1em;
+  font: 700 8.6em/1.06 var(--uv-serif);   /* size set per title by unitvideo.js (one line) */
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.eb-uv-lead {
+  margin-top: .55em;
+  font-size: 2.7em;
+  color: var(--uv-muted);
+}
+
+/* ---------------- cover picture with the play button ---------------- */
+
+.eb-uv-poster {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 3em;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 2.4em;
+  background: #1c1f29;
+  box-shadow: 0 .4em 1em rgba(24, 26, 44, .14), 0 2.2em 4.6em -1.6em color-mix(in srgb, var(--uv-c) 70%, #000);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.eb-uv-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform .6s ease;
+}
+.eb-uv-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(10, 12, 24, .30), rgba(10, 12, 24, 0) 46%),
+    linear-gradient(180deg, rgba(10, 12, 24, .26) 0, rgba(10, 12, 24, 0) 26%, rgba(10, 12, 24, 0) 62%, rgba(10, 12, 24, .62) 100%);
+}
+.eb-uv-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16em;
+  height: 16em;
+  margin: -8em 0 0 -8em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .95);
+  color: var(--uv-c);
+  box-shadow: 0 .8em 2.4em rgba(0, 0, 0, .35);
+  transition: transform .25s ease, background-color .25s ease, color .25s ease;
+}
+.eb-uv-play svg {
+  width: 8.2em;
+  height: 8.2em;
+  margin-left: .9em;      /* a triangle looks centred a little right of the middle */
+  fill: currentColor;
+}
+.eb-uv-play::before,
+.eb-uv-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: .28em solid rgba(255, 255, 255, .85);
+  opacity: 0;
+}
+.eb-uv.is-enter .eb-uv-play::before { animation: eb-uv-ring 2.6s ease-out 0.6s infinite; }
+.eb-uv.is-enter .eb-uv-play::after { animation: eb-uv-ring 2.6s ease-out 1.9s infinite; }
+@keyframes eb-uv-ring {
+  0% { transform: scale(1); opacity: .9; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.eb-uv-chip,
+.eb-uv-time,
+.eb-uv-cta {
+  position: absolute;
+  color: #fff;
+  font-weight: 700;
+}
+.eb-uv-chip {
+  left: 1.3em;
+  top: 1.3em;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  padding: .32em .95em .36em .7em;
+  border-radius: 2em;
+  background: var(--uv-c);
+  font-size: 2.1em;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.eb-uv-chip svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: currentColor;
+}
+.eb-uv-time {
+  right: 1.2em;
+  bottom: 1.1em;
+  padding: .18em .7em .22em;
+  border-radius: .5em;
+  background: rgba(12, 14, 24, .72);
+  font-size: 2.3em;
+  font-variant-numeric: tabular-nums;
+}
+.eb-uv-cta {
+  left: 1.3em;
+  bottom: 1.05em;
+  font-size: 2.8em;
+  text-shadow: 0 .06em .4em rgba(0, 0, 0, .55);
+}
+
+@media (hover: hover) {
+  .eb-uv-poster:hover { transform: translateY(-.25em); }
+  .eb-uv-poster:hover img { transform: scale(1.035); }
+  .eb-uv-poster:hover .eb-uv-play { transform: scale(1.08); background: var(--uv-c); color: #fff; }
+}
+.eb-uv-poster:active .eb-uv-play { transform: scale(.96); }
+.eb-uv-poster:focus-visible {
+  outline: .5em solid color-mix(in srgb, var(--uv-c) 55%, #fff);
+  outline-offset: .5em;
+}
+
+/* ---------------- values, question, lessons ---------------- */
+
+.eb-uv-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1em;
+  margin-top: 2.8em;
+}
+.eb-uv-values li {
+  padding: .3em 1.05em .36em;
+  border: .09em solid color-mix(in srgb, var(--uv-c) 45%, #fff);
+  border-radius: 2em;
+  background: color-mix(in srgb, var(--uv-c) 7%, #fff);
+  color: color-mix(in srgb, var(--uv-c) 82%, #000);
+  font-size: 2.45em;
+  font-weight: 600;
+}
+
+.eb-uv-ask {
+  margin-top: 2.2em;
+  padding: 1.3em 2.4em 1.5em;
+  border-left: .7em solid var(--uv-a);
+  border-radius: 0 1.6em 1.6em 0;
+  background: color-mix(in srgb, var(--uv-a) 16%, #fff);
+}
+.eb-uv-ask-label {
+  font-size: 1.95em;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--uv-c) 80%, #000);
+}
+.eb-uv-ask-text {
+  margin-top: .1em;
+  font: italic 700 3.7em/1.25 var(--uv-serif);   /* size set per question by unitvideo.js (one line) */
+  white-space: nowrap;
+}
+
+.eb-uv-lessons { margin-top: 2.2em; }
+.eb-uv-lessons h3 {
+  font-size: 1.95em;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--uv-muted);
+}
+.eb-uv-lessons ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .3em 2.4em;
+  margin-top: .9em;
+}
+.eb-uv-lesson {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  width: 100%;
+  padding: .26em .5em .28em .3em;
+  border-radius: .6em;
+  font-size: 2.1em;
+  line-height: 1.2;
+  text-align: left;
+  transition: background-color .15s ease;
+}
+.eb-uv-lesson-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--uv-c);
+  color: #fff;
+  font-size: .8em;
+  font-weight: 700;
+}
+.eb-uv-lesson-t {
+  flex: 1;
+  min-width: 0;            /* a long lesson title takes two lines */
+}
+.eb-uv-lesson-p {
+  flex: none;
+  color: var(--uv-muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .eb-uv-lesson:hover { background: color-mix(in srgb, var(--uv-c) 10%, #fff); }
+}
+.eb-uv-lesson:focus-visible {
+  outline: .14em solid var(--uv-c);
+  outline-offset: .06em;
+}
+
+.eb-uv-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.6em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  color: var(--uv-muted);
+}
+.eb-uv-foot span { font-size: 1.05em; letter-spacing: .02em; }
+.eb-uv-foot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.1em;
+  background: linear-gradient(90deg, var(--uv-c), color-mix(in srgb, var(--uv-c) 55%, var(--uv-a)) 62%, var(--uv-a));
+}
+
+/* gentle entrance when the page is opened (not on page-turn copies) */
+.eb-uv.is-enter .eb-uv-head > *,
+.eb-uv.is-enter .eb-uv-poster,
+.eb-uv.is-enter .eb-uv-values,
+.eb-uv.is-enter .eb-uv-ask,
+.eb-uv.is-enter .eb-uv-lessons { animation: eb-uv-rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+.eb-uv.is-enter .eb-uv-title { animation-delay: .06s; }
+.eb-uv.is-enter .eb-uv-lead { animation-delay: .12s; }
+.eb-uv.is-enter .eb-uv-poster { animation-delay: .16s; }
+.eb-uv.is-enter .eb-uv-values { animation-delay: .26s; }
+.eb-uv.is-enter .eb-uv-ask { animation-delay: .32s; }
+.eb-uv.is-enter .eb-uv-lessons { animation-delay: .38s; }
+@keyframes eb-uv-rise {
+  from { opacity: 0; transform: translateY(1.6em); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the video entry of a unit in the contents drawer */
+.eb-toc-link.is-video .eb-toc-pg::before {
+  content: "";
+  display: inline-block;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent currentColor;
+  vertical-align: -1px;
+}
+
+/* ---------------- the player window ---------------- */
+
+.eb-uv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(14, 16, 26, .82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: eb-uv-fade .22s ease both;
+}
+.eb-uv-box {
+  width: min(100%, 1600px, calc((100vh - 96px) * 16 / 9));
+  width: min(100%, 1600px, calc((100dvh - 96px) * 16 / 9));
+  animation: eb-uv-pop .28s cubic-bezier(.2, .8, .2, 1) both;
+}
+.eb-uv-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 2px 8px 4px;
+  color: #fff;
+}
+.eb-uv-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.eb-uv-name-k {
+  flex: none;
+  padding: 2px 10px 3px;
+  border-radius: 20px;
+  background: var(--uv-c, #7b4fa0);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.eb-uv-name-t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 20px/1.2 Georgia, "Times New Roman", serif;
+}
+.eb-uv-close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font: 400 28px/1 system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+.eb-uv-close:hover { background: rgba(255, 255, 255, .28); }
+.eb-uv-close:focus-visible,
+.eb-uv-video:focus-visible {
+  outline: 3px solid var(--uv-a, #f7b572);
+  outline-offset: 2px;
+}
+.eb-uv-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+}
+.eb-uv-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.eb-uv-error {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+}
+.eb-uv-error[hidden] { display: none; }
+@keyframes eb-uv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes eb-uv-pop {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-uv.is-enter .eb-uv-head > *,
+  .eb-uv.is-enter .eb-uv-poster,
+  .eb-uv.is-enter .eb-uv-values,
+  .eb-uv.is-enter .eb-uv-ask,
+  .eb-uv.is-enter .eb-uv-lessons,
+  .eb-uv.is-enter .eb-uv-play::before,
+  .eb-uv.is-enter .eb-uv-play::after,
+  .eb-uv-modal,
+  .eb-uv-box { animation: none; }
+  .eb-uv-poster,
+  .eb-uv-poster img,
+  .eb-uv-play { transition: none; }
+}

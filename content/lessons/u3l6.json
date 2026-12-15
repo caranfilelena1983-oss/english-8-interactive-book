@@ -1,0 +1,124 @@
+{
+  "id": "u3l6", "unit": 3, "lesson": 6,
+  "title": "It’s Celebration Time!", "pages": [56, 57, 58],
+  "hotspots": [
+    { "page": 56, "anchor": "2. (Reading: the exercise number)", "at": [0.075, 0.4539], "icons": ["audio", "activity", "answers"], "activity": "u3l6-ex2", "audio": "u3l6-ex2", "label": "Listen: The Times Square Ball" },
+    { "page": 57, "anchor": "3. Match", "icons": ["activity", "answers"], "activity": "u3l6-ex3" },
+    { "page": 57, "anchor": "4. Read", "icons": ["activity", "answers"], "activity": "u3l6-ex4" },
+    { "page": 58, "anchor": "6. (Listening: the exercise number)", "at": [0.075, 0.0703], "icons": ["audio", "answers"], "activity": "u3l6-ex6", "audio": "u3l6-ex6", "label": "Listen: Jim and Margaret" },
+    { "page": 58, "anchor": "7. Create", "icons": ["answers"], "activity": "u3l6-ex7" },
+    { "page": 58, "anchor": "8. Tell", "icons": ["answers"], "activity": "u3l6-ex8" }
+  ],
+  "activities": [
+    { "id": "u3l6-ex1", "interactive": false, "ex": 1, "page": 56, "type": "open",
+      "instruction": "Work in pairs and create a mind map to describe the way New Year is celebrated in Moldova. Present the map to your classmates. Compare your mind maps.",
+      "items": [
+        { "prompt": "Mind map: New Year in Moldova.",
+          "sample": "NEW YEAR IN MOLDOVA – decorating the fir tree; a big family dinner (sarmale, salads, cakes); watching the President’s speech and the clock at midnight; fireworks and concerts in the main square in Chișinău; children going from house to house with Plugușorul and Sorcova to wish people a happy New Year; Moș Crăciun (Father Christmas) bringing presents." }
+      ] },
+    { "id": "u3l6-ex2", "ex": 2, "page": 56, "type": "choice",
+      "instruction": "Read the text and choose the most suitable word. Listen and check. What have you learned about The Times Square Ball?",
+      "audio": "u3l6-ex2",
+      "review": "Self-written audio: no transcript in the book (TRANSCRIPTS has no Unit 3 entries): the recording is the printed text read with the most suitable word of each pair (one narrator: Sonia). The numbers are read as words (3.65 metres, 5,386 kilograms) so that “3,65 m” is not misread. Owner: approve.",
+      "items": [
+        { "text": "THE TIMES SQUARE BALL\nOne of the most {{0}} New Year events in the world is organised annually in New York City, USA. The Times Square Ball is a ball {{1}} at a certain time at the top of the One Times Square building. Every year at 11:59 p.m., the Ball is {{2}} 43 m from a flagpole to {{3}} the start of a new year.",
+          "gaps": [ { "options": ["spectacular", "current"], "answer": 0 }, { "options": ["dropped", "signalled"], "answer": 0 }, { "options": ["lowered", "displayed"], "answer": 0 }, { "options": ["weigh", "signal"], "answer": 1 } ],
+          "explain": "You hear: “One of the most spectacular New Year events” (current = present, it does not describe an event as “the most”), “a ball dropped at a certain time” (the Ball drop – ex. 3: “The Times Square Ball is a ball dropped at a certain time…”), “the Ball is lowered 43 m from a flagpole to signal the start of a new year” (lower = move down; signal = show; ex. 3: “lowered 43 m from a flagpole to signal the start of a new year”)." },
+        { "text": "The tradition started in 1833 in Greenwich, England. A ball would {{0}} everyday at 1 p.m. from the top of the Royal Observatory to coordinate the time for sea captains. In New York, the first ball drop took place in 1907. The first Ball was made of iron and wood, {{1}} over 300 kg, and had 100 light bulbs. The {{2}} design has LED lighting and triangle-shaped crystal panels.",
+          "gaps": [ { "options": ["drop", "fall"], "answer": 0 }, { "options": ["weighed", "lowered"], "answer": 0 }, { "options": ["vibrant", "current"], "answer": 1 } ],
+          "explain": "You hear: “A ball would drop everyday at 1 p.m.” (the time-ball “drop”, as in ex. 3: “a ball would drop everyday at 1 p.m.”), “weighed over 300 kg” (weigh + a weight) and “The current design has LED lighting” – current = present, in contrast with “The first Ball”.",
+          "review": "“fall” is also possible English; the key and the recording use “drop” (the same words as ex. 3 item 3). “vibrant design” is grammatical too, but “current” makes the contrast with “The first Ball”. Owner: confirm." },
+        { "text": "Over one million people come to Times Square every year to see the Ball drop and over one billion people watch it online and on TV. The event is shown on several major television networks. Today, the Ball is 3,65 m in diameter and weighs 5,386 kg and can {{0}} a palette of more than 16 million {{1}} colours that create a spectacular kaleidoscope effect. More than one ton of {{2}} drops in Times Square during the New Year’s Eve celebration.",
+          "gaps": [ { "options": ["display", "drop"], "answer": 0 }, { "options": ["confetti", "vibrant"], "answer": 1 }, { "options": ["confetti", "candy"], "answer": 0 } ],
+          "explain": "You hear: “can display a palette of more than 16 million vibrant colours” (display = show; vibrant = full of life and energy – an adjective before “colours”) and “More than one ton of confetti drops in Times Square” (confetti = small pieces of coloured paper; ex. 3: “More than one ton of confetti drops in Times Square…”). What have you learned (oral)? For example: the tradition started in Greenwich in 1833, and today the Ball weighs over 5 tonnes and shows millions of colours." }
+      ] },
+    { "id": "u3l6-ex3", "ex": 3, "page": 57, "type": "match",
+      "instruction": "Match the halves of the sentences.",
+      "left": ["The Times Square Ball is a ball dropped", "Every year at 11:59 p.m., the ball is lowered", "In 1833 in Greenwich, England a ball would drop everyday at 1 p.m.", "In New York, the first ball drop", "The first Ball was made of iron and wood,", "More than one ton of confetti drops in"],
+      "right": ["weighed over 300 kg, and had 100 light bulbs.", "at a certain time at the top of the One Times Square building.", "took place in 1907.", "Times Square during the New Year’s Eve celebration.", "43 m from a flagpole to signal the start of a new year.", "from the top of the Royal Observatory to coordinate time for sea captains."],
+      "answers": [1, 4, 5, 2, 0, 3],
+      "explain": "1 – b “The Times Square Ball is a ball dropped at a certain time at the top of the One Times Square building”; 2 – e “Every year at 11:59 p.m., the Ball is lowered 43 m from a flagpole to signal the start of a new year”; 3 – f “A ball would drop everyday at 1 p.m. from the top of the Royal Observatory to coordinate the time for sea captains”; 4 – c “In New York, the first ball drop took place in 1907”; 5 – a “The first Ball was made of iron and wood, weighed over 300 kg, and had 100 light bulbs”; 6 – d “More than one ton of confetti drops in Times Square during the New Year’s Eve celebration”." },
+    { "id": "u3l6-ex4", "ex": 4, "page": 57, "type": "typein", "numbering": "letters",
+      "instruction": "Read the celebration vocabulary and identify the words which refer to the following definitions. Make sentences of your own.",
+      "items": [
+        { "prompt": "{{}} a coloured piece of fabric used to wrap presents", "accept": ["ribbon"],
+          "explain": "A ribbon is a long narrow piece of coloured fabric tied around presents." },
+        { "prompt": "{{}} a period of time when people eat no food", "accept": ["fasting"],
+          "explain": "Fasting = not eating (or eating very little) for a period, often for religious reasons, e.g. before Easter or Christmas." },
+        { "prompt": "{{}} a Christian ceremony at which a baby is given a name and made a member of the Christian Church", "accept": ["christening"],
+          "explain": "A christening (baptism) – the ceremony at which a baby is named and becomes a member of the Church." },
+        { "prompt": "{{}} an organised public procession on a festive occasion", "accept": ["parade"],
+          "explain": "A parade is an organised public procession on a festive occasion (procession is the word used in the definition; a carnival is a whole public festival)." },
+        { "prompt": "{{}} a garland or a circular band of flowers, leaves, branches or other material, used as a decoration", "accept": ["wreath"],
+          "explain": "A wreath is a circle of flowers or leaves, e.g. a Christmas wreath on the door." },
+        { "prompt": "{{}} the evening or day before a special day, such as a holiday", "accept": ["eve"],
+          "explain": "Eve = the day or evening before a holiday: New Year’s Eve, Christmas Eve." }
+      ],
+      "explain": "Own sentences (free part, not checked), for example: Mum tied a red ribbon around the present. / Many people keep a fast before Easter. / We were invited to my cousin’s christening. / There is a big parade on Independence Day. / We hang a wreath on the door at Christmas. / On New Year’s Eve we stay up until midnight." },
+    { "id": "u3l6-ex5", "interactive": false, "ex": 5, "page": 57, "type": "open",
+      "instruction": "Work in small groups. Choose one of the holidays from the list below. Create a mind map to explain it to your colleagues. St. Patrick’s Day. Father’s Day. Remembrance Day. Boxing Day. Pancake Day. Guy Fawkes Night.",
+      "items": [
+        { "prompt": "Mind map: one of the holidays.",
+          "sample": "GUY FAWKES NIGHT (Bonfire Night) – UK, 5 November; remembers the failed plot of 1605 to blow up the Houses of Parliament; people light bonfires, burn a “guy” (a figure of Guy Fawkes) and watch fireworks; they eat toffee apples and baked potatoes; the rhyme “Remember, remember the fifth of November”." }
+      ] },
+    { "id": "u3l6-ex6", "interactive": false, "ex": 6, "page": 58, "type": "open",
+      "instruction": "Listen to the dialogue. Write down all the verbs which are used in Future Continuous. What are Jim and Margaret discussing?",
+      "audio": "u3l6-ex6",
+      "review": "Self-written audio: no transcript in TRANSCRIPTS for this dialogue: the recording is the printed dialogue read verbatim (Jim: Ryan, Margaret: Libby). Nothing is added. Owner: approve.",
+      "items": [
+        { "prompt": "Write down all the verbs which are used in Future Continuous.",
+          "sample": "will be travelling (twice) · will be having · will be keeping (in touch) · will be sending · will be posting · will be (travelling and) visiting · won’t be using · will be waiting · will be buying · will be visiting\n(“you will improve your English” is the Future Simple, and “are taking” / “is going to be” are other future forms.)" },
+        { "prompt": "What are Jim and Margaret discussing?",
+          "sample": "Margaret’s trip to Canada: her parents are taking her to visit her family’s cousins in Canada for her spring vacation. They talk about her adventures, keeping in touch through messages and Instagram, improving her English and the souvenirs she will bring back." }
+      ] },
+    { "id": "u3l6-ex7", "interactive": false, "ex": 7, "page": 58, "type": "open",
+      "instruction": "Create your own sentences with Future Continuous using the prompts below.",
+      "items": [
+        { "prompt": "I / play / tennis / 3 p.m. / next Saturday.", "sample": "I will be playing tennis at 3 p.m. next Saturday." },
+        { "prompt": "Next July / we / fly / Universal Studios.", "sample": "Next July we will be flying to Universal Studios." },
+        { "prompt": "This time next summer / I / ski / with my friends.", "sample": "This time next summer I will be skiing with my friends." },
+        { "prompt": "Next week / we / study / final test.", "sample": "Next week we will be studying for the final test." },
+        { "prompt": "Spring vacation / my parents and I / visit / our grandparents.", "sample": "During the spring vacation my parents and I will be visiting our grandparents." },
+        { "prompt": "I / take lots of pictures / new camera.", "sample": "I will be taking lots of pictures with my new camera." }
+      ] },
+    { "id": "u3l6-ex8", "interactive": false, "ex": 8, "page": 58, "type": "open", "numbering": "letters",
+      "instruction": "Tell your classmates about your winter vacation plans using Future Continuous (I will be doing / I won’t be doing). Answer the questions.",
+      "items": [
+        { "prompt": "What will you be doing this winter?", "sample": "I will be skating, sledging and spending time with my family." },
+        { "prompt": "Which places will you be visiting?", "sample": "I will be visiting Chișinău and the Christmas fair in the main square." },
+        { "prompt": "Which books will you be reading?", "sample": "I will be reading “Harry Potter and the Philosopher’s Stone” in English." },
+        { "prompt": "Which fun activities will you be doing with your friends?", "sample": "We will be building a snowman and having snowball fights, and we will be going carol singing." },
+        { "prompt": "Will you be visiting your grandparents?", "sample": "Yes, I will. I will be staying with them in the village for a week." },
+        { "prompt": "Will you be volunteering for a cause?", "sample": "Yes, I will be helping at a charity fair for children in need. / No, I won’t be volunteering this winter." }
+      ] },
+    { "id": "u3l6-ex9", "interactive": false, "ex": 9, "page": 58, "type": "open",
+      "instruction": "Choose a holiday and find out how it is celebrated around the world in different countries. Create a digital book which will include at least five pages with minimum five pictures and 80-100 words of relevant information. Present the digital book to your colleagues.",
+      "items": [
+        { "prompt": "Digital book: one holiday around the world.",
+          "sample": "NEW YEAR AROUND THE WORLD – page 1: the USA, the Times Square Ball drop; page 2: Spain, eating twelve grapes at midnight; page 3: Scotland, Hogmanay and “first-footing”; page 4: China, the Lunar New Year with red lanterns and dragon dances; page 5: Moldova, Plugușorul and fireworks in Chișinău." }
+      ] }
+  ],
+  "glossary": [
+    { "page": 56, "text": "lower", "nth": 0, "ipa": "/ˈləʊə(r)/", "ru": "опускать", "en": "to move something down to a lower level", "audio": "word-lower-uk" },
+    { "page": 56, "text": "flagpole", "nth": 0, "ipa": "/ˈflæɡpəʊl/", "ru": "флагшток", "en": "a tall pole on which a flag is raised", "audio": "word-flagpole-uk" },
+    { "page": 56, "text": "signal", "nth": 0, "ipa": "/ˈsɪɡnəl/", "ru": "сигнализировать, обозначать", "en": "to show or indicate something", "audio": "word-signal-uk" },
+    { "page": 56, "text": "weigh", "nth": 0, "ipa": "/weɪ/", "ru": "весить; взвешивать", "en": "to have a particular weight; to measure how heavy something is", "audio": "word-weigh-uk" },
+    { "page": 56, "text": "current", "nth": 0, "ipa": "/ˈkʌrənt/", "ru": "текущий, нынешний", "en": "happening or existing now; present", "audio": "word-current-uk" },
+    { "page": 56, "text": "diameter", "nth": 0, "ipa": "/daɪˈæmɪtə(r)/", "ru": "диаметр", "en": "a straight line across a circle through its centre", "audio": "word-diameter-uk" },
+    { "page": 56, "text": "palette", "nth": 0, "ipa": "/ˈpælət/", "ru": "палитра", "en": "a set or range of colours", "audio": "word-palette-uk" },
+    { "page": 56, "text": "vibrant", "nth": 0, "ipa": "/ˈvaɪbrənt/", "ru": "яркий, полный жизни", "en": "full of life and energy; bright and strong (of colours)", "audio": "word-vibrant-uk" },
+    { "page": 56, "text": "confetti", "nth": 0, "ipa": "/kənˈfeti/", "ru": "конфетти", "en": "small pieces of coloured paper thrown at celebrations", "audio": "word-confetti-uk" },
+    { "page": 57, "text": "celebration / to celebrate", "nth": 0, "ipa": "/ˌselɪˈbreɪʃn/ /tə ˈselɪbreɪt/", "ru": "праздник, празднование / праздновать", "en": "a special event for a happy occasion / to mark it with a party", "audio": "word-celebration-to-celebrate-uk" },
+    { "page": 57, "text": "anniversary", "nth": 0, "ipa": "/ˌænɪˈvɜːsəri/", "ru": "годовщина", "en": "the date on which something special happened in a past year", "audio": "word-anniversary-uk" },
+    { "page": 57, "text": "wedding", "nth": 0, "ipa": "/ˈwedɪŋ/", "ru": "свадьба", "en": "a marriage ceremony and the party after it", "audio": "word-wedding-uk" },
+    { "page": 57, "text": "eve", "nth": 0, "ipa": "/iːv/", "ru": "канун", "en": "the day or evening before a special day", "audio": "word-eve-uk" },
+    { "page": 57, "text": "carnival", "nth": 0, "ipa": "/ˈkɑːnɪvl/", "ru": "карнавал", "en": "a public festival with music, dancing and costumes in the streets", "audio": "word-carnival-uk" },
+    { "page": 57, "text": "christening", "nth": 0, "ipa": "/ˈkrɪsnɪŋ/", "ru": "крестины", "en": "a church ceremony at which a baby is given a name", "audio": "word-christening-uk" },
+    { "page": 57, "text": "parade", "nth": 0, "ipa": "/pəˈreɪd/", "ru": "парад, шествие", "en": "a public procession to celebrate a special day or event", "audio": "word-parade-uk" },
+    { "page": 57, "text": "festive", "nth": 0, "ipa": "/ˈfestɪv/", "ru": "праздничный", "en": "connected with a celebration; happy and cheerful", "audio": "word-festive-uk" },
+    { "page": 57, "text": "ribbon", "nth": 0, "ipa": "/ˈrɪbən/", "ru": "лента", "en": "a long narrow piece of coloured fabric for tying or decorating", "audio": "word-ribbon-uk" },
+    { "page": 57, "text": "wreath", "nth": 0, "ipa": "/riːθ/", "ru": "венок", "en": "a circle of flowers or leaves used as a decoration", "audio": "word-wreath-uk" },
+    { "page": 57, "text": "procession", "nth": 0, "ipa": "/prəˈseʃn/", "ru": "процессия, шествие", "en": "a line of people moving slowly as part of a ceremony", "audio": "word-procession-uk" },
+    { "page": 57, "text": "fasting", "nth": 0, "ipa": "/ˈfɑːstɪŋ/", "ru": "пост", "en": "eating no food, or very little, for a period of time", "audio": "word-fasting-uk" }
+  ]
+}

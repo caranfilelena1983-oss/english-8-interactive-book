@@ -1,0 +1,126 @@
+{
+  "formTitle": "Teachers’ Initial Methodological Evaluation — English 8: Interactive Digital Adaptation",
+  "formDescription": "Introduction\n\nThis questionnaire aims to evaluate the curricular relevance, methodological appropriateness, educational potential and practical applicability of the interactive digital adaptation of the Grade 8 English language textbook.\n\nThe evaluation is based on the National Curriculum of the Republic of Moldova for Foreign Languages, Grades V–IX (2019), approved by Ministerial Order No. 906 of 17 July 2019.\n\nPlease explore the resource and provide your professional evaluation before implementing it in your teaching practice.\n\nAssessment scale\n1 — Very low\n10 — Very high\nN/A — Insufficient evidence to assess",
+  "targetResponses": 10,
+  "buttonLabel": "Teachers’ Evaluation Questionnaire",
+  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSchps14j3CSfyYQ1H7xqY6W9XXcpeGaIC5JLciBrIu_k3vX9A/viewform",
+  "scale": {
+    "min": 1,
+    "max": 10,
+    "low": "Very low",
+    "high": "Very high",
+    "na": "N/A",
+    "naText": "Insufficient evidence to assess"
+  },
+  "fields": [
+    {
+      "id": "district",
+      "kind": "choice",
+      "required": true,
+      "title": "Which district are you from? (ATU Gagauzia)",
+      "options": [
+        "Comrat",
+        "Ceadîr-Lunga",
+        "Vulcănești"
+      ]
+    },
+    {
+      "id": "locality",
+      "kind": "text",
+      "required": true,
+      "title": "Which locality (town or village) are you from?",
+      "short": "Locality"
+    },
+    {
+      "id": "teacher",
+      "kind": "text",
+      "required": false,
+      "title": "Teacher’s name (optional)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s1",
+      "kind": "section",
+      "title": "SECTION 1. CURRICULUM ALIGNMENT"
+    },
+    {
+      "id": "c1",
+      "kind": "scale",
+      "short": "Curriculum requirements",
+      "title": "To what extent does the interactive digital resource correspond to the requirements of the Grade 8 National Curriculum?"
+    },
+    {
+      "id": "c2",
+      "kind": "scale",
+      "short": "Learning outcomes",
+      "title": "To what extent does the resource address the expected learning outcomes for Grade 8?"
+    },
+    {
+      "id": "c3",
+      "kind": "scale",
+      "short": "Age and level",
+      "title": "To what extent are the interactive activities appropriate for students’ age and expected language proficiency level?"
+    },
+    {
+      "id": "c4",
+      "kind": "scale",
+      "short": "Competency-based approach",
+      "title": "To what extent does the resource support the competency-based approach to English language teaching?"
+    },
+    {
+      "id": "c5",
+      "kind": "scale",
+      "short": "Consistency with the textbook",
+      "title": "To what extent does the digital adaptation maintain consistency with the content and educational objectives of the original textbook?"
+    },
+    {
+      "id": "s2",
+      "kind": "section",
+      "title": "SECTION 2. DEVELOPMENT OF CURRICULUM-SPECIFIC COMPETENCES",
+      "help": "The National Curriculum identifies four specific competences in foreign language education. Please evaluate the potential of the interactive digital resource to support their development."
+    },
+    {
+      "id": "sc1",
+      "kind": "scale",
+      "short": "SC1 Linguistic",
+      "title": "SC1 — Linguistic Competence. To what extent does the resource support the development of linguistic competence through vocabulary acquisition, grammatical accuracy, pronunciation and appropriate language use?"
+    },
+    {
+      "id": "sc2",
+      "kind": "scale",
+      "short": "SC2 Sociolinguistic",
+      "title": "SC2 — Sociolinguistic Competence. To what extent does the resource support the development of sociolinguistic competence through appropriate language use in various social and communicative contexts?"
+    },
+    {
+      "id": "sc3",
+      "kind": "scale",
+      "short": "SC3 Pragmatic",
+      "title": "SC3 — Pragmatic Competence. To what extent does the resource support the development of pragmatic competence through coherent communication, comprehension and the practical application of language knowledge?"
+    },
+    {
+      "id": "sc4",
+      "kind": "scale",
+      "short": "SC4 (Pluri-/Inter-)cultural",
+      "title": "SC4 — (Pluri-/Inter-)cultural Competence. To what extent does the resource support the development of (pluri-/inter-)cultural competence through cultural awareness, appreciation of diversity and intercultural communication?"
+    },
+    {
+      "id": "s3",
+      "kind": "section",
+      "title": "III. Learner Motivation and Engagement"
+    },
+    {
+      "id": "m1",
+      "kind": "scale",
+      "short": "Motivation and interest",
+      "title": "To what extent do you believe that the interactive digital resource has the potential to enhance students’ motivation and interest in learning English?",
+      "help": "Please rate the educational potential of the resource on a scale from 1 to 10."
+    },
+    {
+      "id": "comment",
+      "kind": "paragraph",
+      "required": false,
+      "title": "Comments and suggestions (optional)"
+    }
+  ]
+}

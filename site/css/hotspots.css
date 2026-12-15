@@ -1,0 +1,335 @@
+/* Page icons (site/js/reader/hotspots.js), Answers panel (answers-panel.js) and the small toast.
+   Stacking: icons z 2 inside .eb-page (page overlays contract); panel z 8 and toast z 9 inside
+   .eb-stage (above nav arrows 5 / fab 6, below bars 10, drawer 30–31 and activities 100+). */
+
+/* ---------- page icons: one capsule per hotspot ----------
+   .eb-hs is the visual pill (size set by hotspots.js in % of the page); its buttons are the
+   segments, split by hairlines. A small nub on the right points at the exercise number's line
+   (--eb-nub, % of the capsule height). On touch, each button's ::before extends the hit area
+   across the capsule to 24 px (--eb-hit = the inset, set by hotspots.js); the visual stays small. */
+
+.eb-hs {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  border-radius: 999px 6px 6px 999px;
+  background: rgba(255, 255, 255, .96);
+  /* outline as a ring, not a border: the segments keep the full size hotspots.js gives them */
+  box-shadow: 0 0 0 1px rgba(123, 79, 160, .55), 0 1px 3px rgba(20, 22, 40, .18);
+  --eb-nub: 50%;
+  --eb-hit: 0;
+}
+.eb-hs.no-nub::after { display: none; }    /* tight spots, right margin (see hotspots.js) */
+.eb-hs.is-stacked { flex-direction: column; border-radius: 999px 6px 6px 999px / 12px 6px 6px 12px; }
+.eb-hs::after {                      /* connector nub towards the number */
+  content: "";
+  position: absolute;
+  right: -4px;            /* 3 px triangle + the 1 px ring */
+  top: var(--eb-nub);
+  width: 0;
+  height: 0;
+  margin-top: -3px;
+  border-style: solid;
+  border-width: 3px 0 3px 3px;
+  border-color: transparent transparent transparent rgba(123, 79, 160, .7);
+  pointer-events: none;
+}
+
+.eb-hs-btn {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color .15s, color .15s;
+}
+.eb-hs-btn + .eb-hs-btn { border-left: 1px solid rgba(123, 79, 160, .28); }
+.eb-hs.is-stacked .eb-hs-btn + .eb-hs-btn { border-left: 0; border-top: 1px solid rgba(123, 79, 160, .28); }
+.eb-hs-btn:first-child { border-radius: 999px 0 0 999px; }
+.eb-hs-btn:last-child { border-radius: 0 5px 5px 0; }
+.eb-hs-btn:only-child { border-radius: 999px 5px 5px 999px; }
+.eb-hs.is-stacked .eb-hs-btn:first-child { border-radius: 12px 5px 0 0; }
+.eb-hs.is-stacked .eb-hs-btn:last-child { border-radius: 0 0 5px 12px; }
+.eb-hs.is-stacked .eb-hs-btn:only-child { border-radius: 999px 5px 5px 999px; }
+/* Hit area: across the capsule up to 24 px on touch (inset set per capsule); never along it,
+   so neighbouring segments never steal each other's taps. */
+.eb-hs-btn::before {
+  content: "";
+  position: absolute;
+  inset: var(--eb-hit);
+}
+.eb-hs-btn svg {
+  height: 78%;
+  width: auto;
+  aspect-ratio: 1;
+  max-width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.eb-hs.is-stacked .eb-hs-btn svg { width: 78%; height: auto; max-height: 100%; }
+.eb-hs-btn:hover,
+.eb-hs-btn[aria-expanded="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+.eb-hs-btn:focus { outline: none; }
+.eb-hs-btn:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.eb-hs.is-pulse { animation: eb-hs-glow 1.6s ease-out 1 backwards; }
+@keyframes eb-hs-glow {
+  0%   { box-shadow: 0 0 0 1px rgba(123, 79, 160, .55), 0 0 0 1px rgba(123, 79, 160, .45); }
+  40%  { box-shadow: 0 0 0 1px rgba(123, 79, 160, .55), 0 0 0 5px rgba(123, 79, 160, .22); }
+  100% { box-shadow: 0 0 0 1px rgba(123, 79, 160, .55), 0 1px 3px rgba(20, 22, 40, .18); }
+}
+
+/* choices popover (touch pronunciation: one 🔊 opens UK / US per word) */
+.eb-hs-choose {
+  position: fixed;
+  z-index: 36;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(20, 22, 40, .22);
+}
+.eb-hs-choose-row {
+  display: grid;
+  grid-template-columns: minmax(84px, auto) auto auto;
+  align-items: center;
+  gap: 6px;
+}
+.eb-hs-choose-word { font-weight: 600; color: var(--accent-strong); }
+.eb-hs-choose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 56px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.eb-hs-choose-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.eb-hs-choose-btn:hover { background: var(--accent-soft); }
+
+/* ---------- Answers panel ---------- */
+
+.eb-ans {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100vw);
+  max-width: 100%;
+  background: #fff;
+  border-left: 1px solid var(--line);
+  box-shadow: -6px 0 24px rgba(20, 22, 40, .16);
+  transform: translateX(102%);
+  transition: transform .25s ease;
+}
+.eb-ans.is-open { transform: none; }
+.eb-ans[hidden] { display: none; }
+
+.eb-ans-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.eb-ans-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+.eb-ans-key {
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.eb-ans-title:focus { outline: none; }
+.eb-ans-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.eb-ans-ex {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+.eb-ans-ex[hidden] { display: none; }
+
+.eb-ans-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 20px 28px;
+  overscroll-behavior: contain;
+}
+.eb-ans-instr {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.eb-ans-empty { margin: 0; color: var(--muted); }
+
+.eb-ans-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.eb-ans-row {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.eb-ans-row:first-child { border-top: 0; padding-top: 2px; }
+.eb-ans-row.is-cont { border-top: 0; padding-top: 0; }
+.eb-ans-n {
+  flex: none;
+  min-width: 22px;
+  color: var(--accent-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.eb-ans-list.is-text .eb-ans-n { display: none; }
+.eb-ans-item { min-width: 0; flex: 1; }
+.eb-ans-item p { margin: 0; }
+.eb-ans-q {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 2px !important;
+}
+.eb-ans-note {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 2px !important;
+}
+.eb-ans-a {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.eb-ans-list.is-text .eb-ans-a {
+  font-weight: 400;
+  line-height: 1.75;
+}
+.eb-ans-mark {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+  white-space: nowrap;              /* keep the gap number with its word */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.eb-ans-gap {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-right: 4px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 1px;
+}
+.eb-ans-also {
+  margin-top: 2px !important;
+  color: var(--ink);
+  font-size: 14px;
+}
+.eb-ans-explain {
+  margin-top: 4px !important;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ---------- toast ---------- */
+
+.eb-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 9;
+  max-width: calc(100% - 32px);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(31, 35, 48, .92);
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity .2s, transform .2s;
+}
+.eb-toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 760px) {
+  .eb-ans { border-left: 0; }
+  .eb-ans-body { padding: 12px 16px 24px; }
+  .eb-ans-head { padding-left: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-hs.is-pulse { animation: none; }
+  .eb-ans, .eb-toast, .eb-hs-btn { transition: none; }
+}

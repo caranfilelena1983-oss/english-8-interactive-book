@@ -1,0 +1,98 @@
+[
+ {
+  "unit": 1,
+  "title": "School Life",
+  "page": 6,
+  "color": "#7b4fa0",
+  "accent": "#f7b572",
+  "src": "video/unit1.mp4",
+  "poster": "video/unit1.jpg",
+  "duration": 65,
+  "values": [
+   "Traditions",
+   "Friendship",
+   "Respect"
+  ],
+  "question": "What traditions does your school have?"
+ },
+ {
+  "unit": 2,
+  "title": "The Way to Success",
+  "page": 25,
+  "color": "#3f8f92",
+  "accent": "#f7c66b",
+  "src": "video/unit2.mp4",
+  "poster": "video/unit2.jpg",
+  "duration": 62,
+  "values": [
+   "Self-belief",
+   "Hard work",
+   "Health"
+  ],
+  "question": "What is your goal?"
+ },
+ {
+  "unit": 3,
+  "title": "Discovering the World",
+  "page": 41,
+  "color": "#3d78b8",
+  "accent": "#ffd27a",
+  "src": "video/unit3.mp4",
+  "poster": "video/unit3.jpg",
+  "duration": 62,
+  "values": [
+   "Curiosity",
+   "Openness",
+   "Respect"
+  ],
+  "question": "Where do you dream of going?"
+ },
+ {
+  "unit": 4,
+  "title": "Home and Family",
+  "page": 60,
+  "color": "#c9743a",
+  "accent": "#ffe3a8",
+  "src": "video/unit4.mp4",
+  "poster": "video/unit4.jpg",
+  "duration": 60,
+  "values": [
+   "Family",
+   "Care",
+   "Responsibility"
+  ],
+  "question": "How do you help at home?"
+ },
+ {
+  "unit": 5,
+  "title": "Media and Us",
+  "page": 76,
+  "color": "#52729a",
+  "accent": "#f7b572",
+  "src": "video/unit5.mp4",
+  "poster": "video/unit5.jpg",
+  "duration": 72,
+  "values": [
+   "Critical thinking",
+   "Respect",
+   "Peace"
+  ],
+  "question": "Do you always check what you read online?"
+ },
+ {
+  "unit": 6,
+  "title": "Our Planet",
+  "page": 95,
+  "color": "#c8475f",
+  "accent": "#ffd9a0",
+  "src": "video/unit6.mp4",
+  "poster": "video/unit6.jpg",
+  "duration": 62,
+  "values": [
+   "Care for nature",
+   "Responsibility",
+   "Personal action"
+  ],
+  "question": "What can you do for the planet?"
+ }
+]

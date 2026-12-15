@@ -1,0 +1,79 @@
+{
+  "title": "ENGLISH 8",
+  "subtitle": "INTERACTIVE DIGITAL ADAPTATION",
+  "badge": "Level A 2.4 | Form 8",
+  "tagline": "Enhancing English Language Learning through Digital Technologies",
+  "author": {
+    "by": "Interactive Digital Adaptation by",
+    "name": "Mrs ELENA CARANFIL",
+    "photo": "images/elena-caranfil.jpg",
+    "photoAlt": "Mrs Elena Caranfil",
+    "roles": [
+      "English Language Teacher (Second Didactic Degree)",
+      "Head of the Foreign Languages Department Theoretical Lyceum “Orizont”, Ceadîr-Lunga Branch, Republic of Moldova"
+    ],
+    "details": [
+      { "label": "Institution:", "lines": ["Private Educational Institution “Orizont” Theoretical Lyceum", "Ceadîr-Lunga Branch, Republic of Moldova"] },
+      { "label": "Subject:", "lines": ["English as a Foreign Language (EFL)"] },
+      { "label": "Target Group:", "lines": ["Grade 8 Students"] },
+      { "label": "Contact email:", "lines": ["elenacaranfil@orizont.md"] }
+    ]
+  },
+  "sections": [
+    {
+      "id": "description",
+      "page": "a",
+      "heading": "BRIEF DESCRIPTION",
+      "blocks": [
+        { "p": "This interactive digital learning resource represents an adaptation of the nationally approved Grade 8 English language textbook. It integrates interactive digital activities into the existing educational content while respecting its original methodological framework and curricular objectives." },
+        { "p": "The resource aims to enhance learner motivation, promote active participation, support independent learning and facilitate formative assessment through interactive activities, feedback mechanisms and opportunities for monitoring individual learning progress." }
+      ]
+    },
+    {
+      "id": "problem",
+      "page": "b",
+      "heading": "PROBLEM IDENTIFICATION AND CURRICULUM ALIGNMENT",
+      "blocks": [
+        { "p": "Traditional textbook-based instruction may provide limited opportunities for immediate individual feedback, interactive practice and continuous monitoring of students’ learning progress." },
+        { "p": "The digital adaptation addresses the need to enhance students’ engagement with curricular content by providing interactive alternatives to conventional textbook activities." },
+        { "p": "The resource is designed to address the following pedagogical challenges:" },
+        { "ul": [
+          "Insufficient learner motivation and active participation.",
+          "Limited opportunities for immediate feedback.",
+          "Differences in students’ learning pace and individual educational needs.",
+          "Limited opportunities for systematic self-assessment.",
+          "The need for more efficient monitoring of individual learning progress."
+        ] },
+        { "p": "The identification of these challenges should be supported by classroom observations, diagnostic assessment results, analysis of students’ work and learner feedback." },
+        { "h": "Curriculum Alignment" },
+        { "p": "The resource is based on the Grade 8 English language textbook developed in accordance with the National Curriculum of the Republic of Moldova, approved by Ministerial Order No. 906 of 17 July 2019." },
+        { "p": "The digital adaptation supports the development of:" },
+        { "ul": [
+          "Linguistic competence.",
+          "Sociolinguistic competence.",
+          "Pragmatic competence.",
+          "Plurilingual and pluricultural competence.",
+          "Digital competence.",
+          "Learner autonomy and self-regulated learning."
+        ] }
+      ]
+    },
+    {
+      "id": "copyright",
+      "page": "b",
+      "heading": "ORIGINAL TEXTBOOK AND COPYRIGHT ACKNOWLEDGEMENTS",
+      "blocks": [
+        { "dl": [
+          ["Original textbook:", "English: Level A 2.4, Form 8."],
+          ["Original authors:", "Daniela Munca-Aftenev, Corina Ceban and Irina Stropșa."],
+          ["Publisher:", "Prut Internațional, Chișinău, 2023."],
+          ["ISBN:", "978-9975-54-736-9."]
+        ] },
+        { "p": "The original textbook was approved by the Ministry of Education and Research of the Republic of Moldova under Order No. 600 of 26 May 2023." },
+        { "p": "© Daniela Munca-Aftenev, Corina Ceban and Irina Stropșa, 2023." },
+        { "p": "© Prut Internațional, 2023." },
+        { "p": "This digital adaptation is intended for non-commercial educational purposes. All intellectual property rights relating to the original textbook remain with their respective rights holders. The contribution of Elena Caranfil consists of the digital adaptation and implementation of interactive learning functionalities." }
+      ]
+    }
+  ]
+}

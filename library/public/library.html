@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <title>My books · Teacher Library</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="page-library">
+  <header class="top">
+    <a class="brand" href="/library">
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="38" height="38">
+      <span class="brand-name"><strong>Teacher Library</strong><span>Библиотека учителя · Biblioteca profesorului</span></span>
+    </a>
+    <nav class="top-actions" aria-label="Account">
+      <a class="link-btn" href="/api/logout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 16.5 5.5 12 10 7.5M5.5 12H15"/></svg>
+        Log out <span class="tr">· Выйти · Ieșire</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="shelf-page">
+    <div class="shelf-head">
+      <span class="ribbon" data-ribbon></span>
+      <p class="eyebrow">Your shelf <span class="tr">· Ваша полка · Raftul dvs.</span></p>
+      <h1>My books <span class="tr">Мои книги · Cărțile mele</span></h1>
+      <p>Open a book to teach from it in class or on the board: pages, audio and interactive exercises work right in the browser.</p>
+    </div>
+
+    <ul class="books" id="books" aria-live="polite">
+      <li class="status" id="books-status">Loading… · Загрузка… · Se încarcă…</li>
+    </ul>
+    <noscript>
+      <p><a class="btn" href="/books/english-8/">Open English 8</a></p>
+    </noscript>
+  </main>
+
+  <div class="scene scene-library" data-scene aria-hidden="true"></div>
+
+  <footer class="foot">English 8 · Interactive Digital Adaptation by Elena Caranfil</footer>
+
+  <script src="/assets/library.js"></script>
+  <script src="/assets/presence.js"></script>
+  <script src="/assets/profile.js"></script>
+  <script type="module" src="/assets/scene.js"></script>
+</body>
+</html>
