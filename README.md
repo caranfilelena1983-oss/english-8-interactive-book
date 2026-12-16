@@ -11,6 +11,9 @@ Interactive Digital Adaptation by ELENA CARANFIL.
 **Как открыть книгу.** Двойной щелчок по `site/index.html`: книга работает без сервера и без
 интернета. Второй способ: `python -E -P tools/serve.py`, затем http://localhost:8080/.
 
+**Как внести правку.** Измените файл урока в `content/lessons/` и сохраните: сайт книги обновится
+сам. Пошагово — в [EDITING.md](EDITING.md).
+
 **Что где лежит**
 
 - `site/` — сама книга: страницы, звук, видео к разделам и программа (`site/js/`, `site/css/`);
@@ -30,6 +33,7 @@ Interactive Digital Adaptation by ELENA CARANFIL.
 node --test site/tests/
 node --test library/tests/
 node --test tools/feedback/
+node --test tools/tests/
 ```
 
 ## English
@@ -40,6 +44,9 @@ with translations, and classroom tools for the teacher.
 
 **Open the book.** Double-click `site/index.html`: it works without a server and without the
 internet. Or run `python -E -P tools/serve.py` and open http://localhost:8080/.
+
+**Edit the book.** Change a lesson file in `content/lessons/` and commit: the book's site updates
+by itself. Step by step (in Russian): [EDITING.md](EDITING.md).
 
 **What is where**
 
@@ -60,4 +67,5 @@ internet. Or run `python -E -P tools/serve.py` and open http://localhost:8080/.
 node --test site/tests/
 node --test library/tests/
 node --test tools/feedback/
+node --test tools/tests/
 ```
